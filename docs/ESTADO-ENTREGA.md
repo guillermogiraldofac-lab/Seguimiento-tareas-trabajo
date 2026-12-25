@@ -32,7 +32,7 @@ Los 264 casos son parte de la especificación del sistema productivo. No se decl
 | CSV / JSON / Markdown | Descargas implementadas | Importadores específicos y XLSX productivo |
 | PDF | Impresión de vista desde navegador | Reporte ejecutivo generado en servidor |
 | Persistencia | localStorage del navegador | Base central, respaldo y recuperación institucional |
-| GitHub | Entregables listos para versionar en el repositorio solicitado | La confirmación remota de publicación se informa al entregar |
+| GitHub | Publicados en guillermogiraldofac-lab/Seguimiento-tareas-trabajo, rama main | El hosting público es una configuración independiente |
 
 ## Validaciones ejecutadas
 

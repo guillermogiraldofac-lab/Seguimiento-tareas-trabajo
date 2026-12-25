@@ -37,7 +37,7 @@ export function trackingMetrics(t,today=todayLocal()){
   const noEvolution=active&&improvementBase?daysBetween(improvementBase,today)>=7:false;
   let health='Al día';
   if(unverified)health='Por validar';else if(canceled)health='Cancelada';else if(closed)health=lateDays?'Cerrada fuera de plazo':'Completada';
-  else if(overdue)health='Vencida';else if(t.status==='Bloqueada')health='Bloqueada';else if(stale||noEvolution)health='Sin evolución reciente';else if(!t.due)health='Sin plazo';else if(dueDays<=3)health='Próxima a vencer';
+  else if(overdue)health='Vencida';else if(t.status==='Bloqueada')health='Bloqueada';else if(stale||noEvolution)health='Sin evolución reciente';else if(!t.due)health='Sin plazo';else if(dueDays<=5)health='Próxima a vencer';
   return {current,verified:progress(t),started,elapsed,stateDays,lastDay,reportAge,delta,overdue,lateDays,dueDays,stale,noEvolution,lastImprovement,health,unverified,closed,canceled,reports};
 }
 export function trackingSummary(tasks,today=todayLocal()){

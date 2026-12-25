@@ -10,14 +10,13 @@ Abre el tablero y pulsa **Registrar avance** para alimentar una tarea, o **Nueva
 
 ## Abrir la versión web
 
-Descarga el repositorio y abre **[index.html](index.html)** con un navegador moderno. El archivo contiene interfaz, documentos y backlog; no requiere instalación ni conexión a internet. Si tu navegador restringe almacenamiento bajo `file://`, usa el servidor local:
+La versión autónoma `index.html` funciona sin instalación y conserva cambios en el navegador. Para base persistente, cola de avisos y trabajo con GABY:
 
 ```sh
-cd Seguimiento-tareas-trabajo
-python3 -m http.server 8765 --bind 127.0.0.1
+python3 server/app.py --app index.html --data-dir runtime-private --port 8765
 ```
 
-Abre `http://127.0.0.1:8765`. El servidor local solo expone esta carpeta en tu equipo. En GitHub, un archivo HTML se muestra como código: **descárgalo para abrirlo**. Publicar un sitio accesible mediante una URL exige habilitar un servicio de hosting; subir código a GitHub no activa un sitio automáticamente.
+Abre `http://127.0.0.1:8765`. Consulta [Operación y GABY](docs/OPERACION-GABY.md) para inicializar datos, usuarios, conexiones y programaciones. Los ejemplos públicos no se importan automáticamente como tareas reales. GitHub muestra código: subirlo no despliega el servidor ni activa comunicaciones.
 
 ## Documentos y archivos
 
@@ -54,13 +53,13 @@ La vista «Seis cuadros de tareas» separa las cuatro áreas de Generales y Jefe
 - Vista previa de mensajes y registro explícito de **simulaciones**, sin enviar.
 - Documentación, backlog navegable, descargas CSV/JSON/Markdown e impresión mediante el navegador.
 
-## Qué requiere implementación productiva
+## Persistencia, contactos y comunicaciones
 
-**Esta entrega es un prototipo y una especificación, no un sistema multiusuario desplegado.** Los cambios se guardan en localStorage, exclusivamente en ese navegador y origen. El selector «Simular rol» no autentica ni protege información. No introducir datos reales, evidencia institucional, correos privados ni secretos.
+Versión 4 incorpora directorio de 24 cupos y Jefatura, asignación por contacto, prioridad, fecha de asignación, conversación, acuse de recepción, plan semanal, informes y asistente guiado GABY. Incluye servidor SQLite, revisiones, permisos por sesión y cola con deduplicación. Sin servidor conserva el modo local.
 
-Faltan para operar con los cuatro jefes en simultáneo: API autenticada, permisos de servidor, base compartida, almacenamiento privado de archivos, worker de recordatorios, conexión real de correo personal/de oficina y WhatsApp y sus webhooks, delegación formal, overrides de urgencia, versiones de planes y plantillas, cancelación/reapertura, exportación Excel/PDF generada en servidor y reportes de cumplimiento por cohorte. Estas funciones están definidas en el backlog, no se presentan como implementadas.
+La cola prepara avisos desde cinco días antes, vencimientos, atrasos y planes semanales. El envío depende del modo elegido: GABY con conexiones de Codex y horario autorizado, SMTP/Microsoft Graph configurado o WhatsApp personal con envío confirmado; Business API es opcional. **Preparado no significa enviado.** El repositorio no incluye cuentas, secretos ni tareas reales. El alojamiento compartido remoto aún requiere despliegue.
 
-La impresión del navegador permite guardar un PDF de la vista; el CSV es compatible con hojas de cálculo y **no es un archivo XLSX**. La zona de la demo es la del navegador; el sistema productivo debe configurar zona IANA y calendario institucional de envío.
+Ver [Operación y GABY](docs/OPERACION-GABY.md), [contrato del agente](agents/GABY.md) y [estado de entrega](docs/ESTADO-ENTREGA.md).
 
 ## Replicar con los jefes
 

@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initializeOffice,taskActors,assignmentAge,extendedDays} from '../src/office-domain.mjs';
+test('Oficina: 24 cupos más Jefatura, sin inventar identidades',()=>{const s=initializeOffice({tasks:[]});assert.equal(s.people.length,25);assert.equal(s.people.filter(p=>p.name).length,0);assert.equal(s.people.filter(p=>p.board==='ID').length,15);initializeOffice(s);assert.equal(s.people.length,25);});
+test('Avisos: Generales a cuatro jefes, Jefatura solo al titular',()=>{const people=['IC','ID','GT','SP'].map(board=>({id:board,board,role:'head',name:board,active:true}));people.push({id:'SUP',board:'JC',role:'supervisor',name:'Jefe',active:true},{id:'X',board:'ID',role:'member',name:'X',active:true});assert.equal(taskActors({board:'GEN'},people).length,5);assert.deepEqual(taskActors({board:'JC',assigneeIds:['X']},people).map(p=>p.id),['SUP']);});
+test('Tiempos: asignación independiente del inicio, prórrogas solo aprobadas',()=>{assert.equal(assignmentAge({assignedOn:'2026-12-01',executionStartedOn:'2026-12-20'},'2026-12-25'),24);assert.equal(assignmentAge({},'2026-12-25'),null);assert.equal(extendedDays({dateRequests:[{status:'Aprobada',previous:'2026-12-01',proposed:'2026-12-06'},{status:'Pendiente',previous:'2026-12-06',proposed:'2026-12-16'}]}),5);});

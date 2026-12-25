@@ -92,3 +92,13 @@ Estos resultados corresponden al prototipo. No acreditan permisos de servidor, i
 La pantalla inicial ahora es Centro de control. Permite alta sencilla y edición de tareas, registro fechado de avances, curva por actividad, días desde inicio real y transición de estado, cronograma de ejecución, filtros gráficos por dependencia y alertas de seguimiento. Los datos desconocidos se mantienen sin registrar. Ver CONTROL-DINAMICO.md para fórmulas y alcance.
 
 Validación de la versión dinámica: 22 pruebas automatizadas aprobadas; 10 comprobaciones de interfaz con ejemplos y 11 con la copia local, incluyendo edición, reportes sucesivos, evolución, inicio real, fechas, filtros, cronograma, persistencia y móvil. Los datos introducidos durante las pruebas estuvieron en perfiles temporales; no se incorporaron como avances reales en la carga inicial del usuario.
+
+## Versión 4 — oficina y GABY (estado vigente)
+
+Esta sección reemplaza los límites de persistencia y comunicaciones descritos para versiones anteriores. Se incluyen base SQLite, historial de revisiones, servidor de sesiones con ámbito por usuario, cola de avisos, 24 cupos más Jefatura, contactos editables, asignación, prioridad, antigüedad desde asignación, conversación, plan semanal, informes y asistente guiado. El modo autónomo sigue siendo local y su selector de rol sigue siendo demostrativo.
+
+El servidor prepara asignaciones, preavisos mínimos de cinco días, vencimientos, atrasos y planes semanales. Hay adaptadores SMTP/Microsoft Graph y WhatsApp Business configurables, y colas para GABY/Gmail conectado y WhatsApp personal. Generales agrupa los cuatro jefes en un correo; Jefatura se dirige solo a su titular. La programación de GABY requiere autorización y disponibilidad del equipo; no se activa por descargar el código.
+
+Validación ejecutada: **25 pruebas JavaScript**, **15 pruebas del servidor**, **10 comprobaciones de interfaz genérica**, **11 de seguimiento local** y **8 controles de integración** (migración, contactos, informes, creación guiada, persistencia, conflicto de revisión, ámbito de mensajes y archivos privados). Todos aprobados con datos de prueba en instancias separadas. No se enviaron comunicaciones reales durante estas pruebas; no se acredita entrega por proveedor, ni una auditoría de seguridad para despliegue institucional.
+
+Pendiente de despliegue: alojamiento compartido HTTPS, cuentas del personal, almacenamiento de adjuntos y webhooks/respuestas de proveedores. Ver OPERACION-GABY.md para requisitos y límites. No contiene contactos ni tareas reales del usuario.

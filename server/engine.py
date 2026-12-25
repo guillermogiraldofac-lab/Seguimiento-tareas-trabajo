@@ -185,10 +185,10 @@ class Store:
                     channel_tasks=[t for t in tasks if channel!='email' or t.get('board')!='GEN']
                     daily=[t for t in channel_tasks if t.get('due') and civil(t['due'])<=today+dt.timedelta(days=cfg['daysBefore'])]
                     if daily:self.enqueue(c,'daily',p['id'],channel,{'day':today.isoformat()},f"daily:{today}:{p['id']}:{channel}")
-                    if channel_tasks or cfg['weeklyIncludeEmpty']:self.enqueue(c,'weekly',p['id'],channel,{'week':week_start.isoformat()},f"weekly:{week_start}:{p['id']}:{channel}")
+                    if today.isoweekday()==cfg['weeklyDay'] and (channel_tasks or cfg['weeklyIncludeEmpty']):self.enqueue(c,'weekly',p['id'],channel,{'week':week_start.isoformat()},f"weekly:{week_start}:{p['id']}:{channel}")
             general=[t for t in s['tasks'] if active(t) and t.get('board')=='GEN']
             if general and 'email' in cfg['channels']:
-                self.enqueue(c,'weekly','AREA_HEADS','email',{'week':week_start.isoformat()},f'weekly:{week_start}:AREA_HEADS:email')
+                if today.isoweekday()==cfg['weeklyDay']:self.enqueue(c,'weekly','AREA_HEADS','email',{'week':week_start.isoformat()},f'weekly:{week_start}:AREA_HEADS:email')
                 if any(t.get('due') and civil(t['due'])<=today+dt.timedelta(days=cfg['daysBefore']) for t in general):self.enqueue(c,'daily','AREA_HEADS','email',{'day':today.isoformat()},f'daily:{today}:AREA_HEADS:email')
             self.last_tick=stamp()
     def render(self,s,job,now=None):
@@ -219,6 +219,7 @@ class Store:
                 if not tasks:return None,None,None,'Sin tareas vigentes en la ventana de aviso'
                 title='Control diario: vencidas, hoy y próximos '+str(cfg['daysBefore'])+' días'
             else:
+                if today.isoweekday()!=cfg['weeklyDay'] and not job.get('preview'):return None,None,None,'El plan semanal se envía únicamente el día configurado'
                 week=today-dt.timedelta(days=(today.isoweekday()-cfg['weeklyDay'])%7)
                 if payload['week']!=week.isoformat():return None,None,None,'Resumen de semana anterior'
                 title='Plan semanal de tareas · '+week.isoformat()
@@ -275,7 +276,7 @@ class Store:
         with self.connect() as c:return [dict(r) for r in c.execute('SELECT id,event,person_id,channel,status,created,updated,attempts,error,provider_id FROM outbox ORDER BY id DESC LIMIT ?',(limit,))]
     def preview(self,event,person_id):
         s,_=self.get();cfg=settings(s);today=utcnow().astimezone(ZoneInfo(cfg['timezone'])).date();week=today-dt.timedelta(days=(today.isoweekday()-cfg['weeklyDay'])%7)
-        p,subject,body,reason=self.render(s,{'event':event,'person_id':person_id,'channel':'email','payload':{'day':today.isoformat(),'week':week.isoformat()}},None)
+        p,subject,body,reason=self.render(s,{'event':event,'person_id':person_id,'channel':'email','preview':True,'payload':{'day':today.isoformat(),'week':week.isoformat()}},None)
         return {'subject':subject,'body':body,'reason':reason,'recipient':p.get('email') if p else None}
     def compose_whatsapp(self,id):
         with self.connect() as c:r=c.execute("SELECT * FROM outbox WHERE id=? AND channel='whatsapp'",(id,)).fetchone()

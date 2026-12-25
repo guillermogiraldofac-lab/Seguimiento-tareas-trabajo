@@ -20,6 +20,13 @@ class EngineTests(unittest.TestCase):
     def test_minimum_five_days(self):
         s=state();s['officeSettings']['daysBefore']=4
         with self.assertRaises(ValueError):settings(s)
+    def test_weekly_only_monday_and_stale_queue_cannot_send_on_tuesday(self):
+        s=self.seed();self.store.schedule(NOW)
+        with self.store.connect() as c:job=dict(c.execute("SELECT * FROM outbox WHERE event='weekly' LIMIT 1").fetchone())
+        tuesday=NOW+dt.timedelta(days=1)
+        self.assertIsNotNone(self.store.render(s,job,tuesday)[3])
+        other=Store(Path(self.tmp.name)/'tuesday.sqlite3',self.providers);other.save(s,0,migration=True);other.schedule(tuesday)
+        self.assertFalse(any(j['event']=='weekly' for j in other.jobs()))
     def test_initial_migration_does_not_notify_historical_assignments(self):self.seed();self.assertEqual(self.store.jobs(),[])
     def test_schedule_is_idempotent_daily_and_weekly(self):
         self.seed();self.store.schedule(NOW);self.store.schedule(NOW)

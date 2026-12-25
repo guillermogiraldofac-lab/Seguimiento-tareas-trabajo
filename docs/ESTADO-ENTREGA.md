@@ -85,3 +85,10 @@ La ampliación incorpora el cuadro de Planeación, Generales y Jefe del Centro c
 Validación ejecutada: **14 pruebas automatizadas de dominio y límites de compilación**, todas aprobadas; **nueve comprobaciones de interfaz de la demostración pública** y **nueve de la copia local**, todas aprobadas. La copia local no efectuó solicitudes HTTP externas durante su prueba. El libro de seis hojas se reabrió para comprobar estructura y ausencia de errores de celda; no contiene fórmulas.
 
 Estos resultados corresponden al prototipo. No acreditan permisos de servidor, integraciones de mensajería, cifrado propio de archivos ni uso multiusuario.
+
+
+## Versión 3 — control dinámico
+
+La pantalla inicial ahora es Centro de control. Permite alta sencilla y edición de tareas, registro fechado de avances, curva por actividad, días desde inicio real y transición de estado, cronograma de ejecución, filtros gráficos por dependencia y alertas de seguimiento. Los datos desconocidos se mantienen sin registrar. Ver CONTROL-DINAMICO.md para fórmulas y alcance.
+
+Validación de la versión dinámica: 22 pruebas automatizadas aprobadas; 10 comprobaciones de interfaz con ejemplos y 11 con la copia local, incluyendo edición, reportes sucesivos, evolución, inicio real, fechas, filtros, cronograma, persistencia y móvil. Los datos introducidos durante las pruebas estuvieron en perfiles temporales; no se incorporaron como avances reales en la carga inicial del usuario.

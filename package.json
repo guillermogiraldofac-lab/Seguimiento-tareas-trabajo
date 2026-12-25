@@ -1,8 +1,8 @@
 {
   "name": "seguimiento-seis-cuadros",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Cuatro áreas y seis cuadros: código público con ejemplos y compilación local de datos del usuario",
+  "description": "Tablero dinámico: tareas, evolución, tiempos y cumplimiento por dependencia",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

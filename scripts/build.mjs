@@ -3,7 +3,8 @@ import {resolve,relative,dirname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=new URL('../',import.meta.url);
 const get=p=>readFile(new URL(p,root),'utf8');
-const [html,css,domain,content,app]=await Promise.all(['src/template.html','src/styles.css','src/domain.mjs','src/content.js','src/app.mjs'].map(get));
+const [html,css,domain,tracking,monitor,content,app]=await Promise.all(['src/template.html','src/styles.css','src/domain.mjs','src/tracking.mjs','src/monitor.mjs','src/content.js','src/app.mjs'].map(get));
+const monitorCSS=await get('src/monitor.css');
 const args=process.argv.slice(2);
 const dataIndex=args.indexOf('--local-data'),outputIndex=args.indexOf('--output');
 let initial=null;
@@ -17,9 +18,10 @@ if(dataIndex!==-1){
   if(initial.schema!==2||!Array.isArray(initial.tasks))throw Error('Archivo de datos locales inválido.');
 }
 const embedded='const INITIAL_DATA = '+JSON.stringify(initial).replaceAll('<','\\u003c')+';';
-const js=[domain.replace(/^export /gm,''),content,embedded,app.replace(/^import .*?;\s*$/gm,'')].join('\n');
+const clean=s=>s.replace(/^import .*?;\s*$/gm,'').replace(/^export /gm,'');
+const js=[clean(domain),clean(tracking),content,embedded,clean(monitor),clean(app)].join('\n');
 if(/<\/script/i.test(js))throw Error('Contenido de script no seguro para incrustar.');
-const result=html.replace('/* STYLES */',()=>css).replace('/* SCRIPT */',()=>js);
+const result=html.replace('/* STYLES */',()=>css+'\n'+monitorCSS).replace('/* SCRIPT */',()=>js);
 await mkdir(dirname(destination),{recursive:true});
 await writeFile(destination,result);
 console.log(`HTML ${initial?'local con datos del usuario':'público con ejemplos'} creado: ${Buffer.byteLength(result)} bytes`);

@@ -1,8 +1,12 @@
-# Nexo · Seguimiento y gobernanza de cuatro áreas y seis cuadros
+# Nexo · Tablero dinámico de control de tareas
 
 Prompt maestro, backlog detallado, plantillas replicables y prototipo web para **Investigación y Desarrollo**, **Ingeniería Concurrente**, **Gestión Tecnológica** y **Sección Planeación**. Los otros dos cuadros son **Tareas generales** y **Jefe del Centro**.
 
 Integra Eisenhower para priorizar, hasta tres MIT para compromisos diarios, Kanban para flujo y puntos de control para cierre con evidencia. Conserva fecha original y vigente, justificación y observación de cambios y validación del supervisor.
+
+## Empezar a trabajar
+
+Abre el tablero y pulsa **Registrar avance** para alimentar una tarea, o **Nueva actividad** para crearla. La pantalla inicial es Centro de control: gráficas por dependencia y estado, evolución de avances, tiempos reales, atrasos y cumplimiento. Ver [guía del tablero dinámico](docs/CONTROL-DINAMICO.md).
 
 ## Abrir la versión web
 
@@ -80,7 +84,7 @@ node scripts/build.mjs
 node --test tests/*.test.mjs
 ```
 
-Fuente: `src/domain.mjs` contiene reglas, `src/app.mjs` la interacción, `src/styles.css` estilos y `src/content.js` una copia de los documentos y datos para el HTML autónomo. Si se modifica documentación o backlog, ejecutar `node scripts/sync-content.mjs` antes del build. `index.html` es el resultado versionado.
+Fuente: `src/domain.mjs` contiene reglas, `src/tracking.mjs` las métricas, `src/monitor.mjs` el tablero dinámico y `src/app.mjs` el resto de la interacción, `src/styles.css` estilos y `src/content.js` una copia de los documentos y datos para el HTML autónomo. Si se modifica documentación o backlog, ejecutar `node scripts/sync-content.mjs` antes del build. `index.html` es el resultado versionado.
 
 ## GitHub y hosting
 

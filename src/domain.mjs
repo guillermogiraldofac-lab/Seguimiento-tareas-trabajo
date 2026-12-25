@@ -16,6 +16,12 @@ export function progress(t){if(t.status==='Completada')return 100;if(!t.checks?.
 export function validURL(value){try {const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!!u.hostname;}catch{return false;}}
 export function canAccess(persona,t){const board=t.board||t.area;return persona==='SUP'||persona===board||board==='GEN';}
 export function audit(t,actor,action,detail){t.history ||= [];t.history.unshift({at:new Date().toISOString(),actor,action,detail});}
+export function trackStateChange(t,from,to,actor,on=todayLocal()){
+  if(from===to)return;
+  t.statusEvents ||= [];
+  if(to==='En proceso'&&!t.executionStartedOn&&!t.statusEvents.some(e=>e.to==='En proceso'))t.executionStartedOn=on;
+  t.statusEvents.push({from,to,on,at:new Date().toISOString(),actor});t.statusChangedOn=on;
+}
 export function requestDate(t,payload,actor){
   if(!openTask(t))throw Error('La actividad está cerrada.');
   if(t.dateRequests.some(r=>r.status==='Pendiente'))throw Error('Ya hay una solicitud pendiente.');
@@ -39,14 +45,14 @@ export function requestClose(t,actor,result,evidence){
   if(!openTask(t)||t.status==='En revisión de cierre')throw Error('No se puede solicitar este cierre.');
   if(!t.checks.length||t.checks.some(c=>c.required&&c.status!=='approved'))throw Error('Falta aprobar un punto de control obligatorio.');
   if(!result?.trim()||!validURL(evidence))throw Error('Agrega resultado final y enlace http/https de evidencia.');
-  t.closure={result,evidence,requestedBy:actor,at:new Date().toISOString()};t.status='En revisión de cierre';audit(t,actor,'Cierre solicitado',result);
+  t.closure={result,evidence,requestedBy:actor,at:new Date().toISOString()};trackStateChange(t,t.status,'En revisión de cierre',actor);t.status='En revisión de cierre';audit(t,actor,'Cierre solicitado',result);
 }
 export function decideClose(t,approve,actor,note){
   if(actor!=='SUP')throw Error('Solo el supervisor puede decidir el cierre.');
   if(t.status!=='En revisión de cierre'||!t.closure)throw Error('No hay cierre pendiente.');
   if(!note?.trim())throw Error('Registra la observación de revisión.');
   if(approve && (t.checks.some(c=>c.required&&c.status!=='approved')||!validURL(t.closure.evidence)))throw Error('Revisa controles y evidencia antes de aprobar.');
-  t.status=approve?'Completada':'En proceso';t.closedAt=approve?todayLocal():null;
+  trackStateChange(t,t.status,approve?'Completada':'En proceso',actor);t.status=approve?'Completada':'En proceso';t.closedAt=approve?todayLocal():null;
   t.closureHistory ||= [];t.closureHistory.unshift({...t.closure,approved:approve,note,by:actor,decidedAt:new Date().toISOString()});
   t.closure=null;audit(t,actor,approve?'Cierre aprobado':'Cierre devuelto',note);
 }
@@ -65,6 +71,6 @@ export function moveTask(t,next,actor,tasks,note='',blockedOwner='',review=''){
   if(next==='En proceso'&&t.status!=='En proceso'&&tasks.filter(x=>x.id!==t.id&&x.responsible===t.responsible&&x.status==='En proceso').length>=3)throw Error('Se alcanzó el límite de tres tareas En proceso de ese responsable.');
   if(next==='Bloqueada'&&(!note.trim()||!blockedOwner.trim()||!review))throw Error('Indica causa, responsable de desbloqueo y próxima revisión.');
   if(next==='Bloqueada')dayNumber(review);
-  const old=t.status;t.status=next;t.block=next==='Bloqueada'?{reason:note,owner:blockedOwner,review}:null;audit(t,actor,'Estado',`${old} → ${next}. ${note}`);
+  const old=t.status;trackStateChange(t,old,next,actor);t.status=next;t.block=next==='Bloqueada'?{reason:note,owner:blockedOwner,review}:null;audit(t,actor,'Estado',`${old} → ${next}. ${note}`);
 }
 export function csvCell(value){const s=String(value??'');return '"'+(/^[=+@\-\t\r]/.test(s)?"'":'')+s.replaceAll('"','""')+'"';}

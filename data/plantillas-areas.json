@@ -1,0 +1,98 @@
+[
+  {
+    "area": "Investigación y Desarrollo",
+    "code": "ID",
+    "project": "Validación de una solución experimental",
+    "deliverable": "Informe técnico con resultados, límites y recomendación",
+    "checks": [
+      [
+        "Problema e hipótesis",
+        "Problema, hipótesis medible y criterios de éxito aprobados",
+        "Documento de hipótesis",
+        20
+      ],
+      [
+        "Protocolo experimental",
+        "Método, variables, muestra y recursos revisados",
+        "Protocolo aprobado",
+        25
+      ],
+      [
+        "Resultados y análisis",
+        "Datos y análisis reproducibles contrastados con criterio de éxito",
+        "Datos e informe de análisis",
+        35
+      ],
+      [
+        "Informe y decisión técnica",
+        "Conclusiones, limitaciones y decisión documentadas",
+        "Informe y acta técnica",
+        20
+      ]
+    ]
+  },
+  {
+    "area": "Ingeniería Concurrente",
+    "code": "IC",
+    "project": "Integración y verificación interdisciplinaria",
+    "deliverable": "Expediente técnico integrado y transferencia validada",
+    "checks": [
+      [
+        "Requisitos interdisciplinarios",
+        "Requisitos y responsables de disciplinas acordados",
+        "Matriz de requisitos",
+        20
+      ],
+      [
+        "Interfaces y riesgos",
+        "Interfaces y riesgos revisados por disciplinas involucradas",
+        "Registro de interfaces y riesgos",
+        25
+      ],
+      [
+        "Verificación del diseño",
+        "Criterios de prueba satisfechos o desviaciones aprobadas",
+        "Informe de verificación",
+        35
+      ],
+      [
+        "Expediente y transferencia",
+        "Documentación entregada y receptor confirma recepción",
+        "Expediente y acta de transferencia",
+        20
+      ]
+    ]
+  },
+  {
+    "area": "Gestión Tecnológica",
+    "code": "GT",
+    "project": "Evaluación y adopción de una alternativa tecnológica",
+    "deliverable": "Recomendación de adopción o transferencia con seguimiento",
+    "checks": [
+      [
+        "Necesidad y alcance",
+        "Necesidad, usuarios y objetivo tecnológico aprobados",
+        "Ficha de necesidad",
+        20
+      ],
+      [
+        "Vigilancia y alternativas",
+        "Alternativas comparables con fuentes y criterios explícitos",
+        "Matriz de vigilancia y fuentes",
+        25
+      ],
+      [
+        "Evaluación y decisión",
+        "Evaluación técnica y de adopción con recomendación sustentada",
+        "Informe de evaluación",
+        35
+      ],
+      [
+        "Resultados y lecciones",
+        "Plan de adopción o transferencia y responsables aceptados",
+        "Plan, acta y lecciones",
+        20
+      ]
+    ]
+  }
+]

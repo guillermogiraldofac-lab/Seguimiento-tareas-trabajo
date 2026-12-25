@@ -1,0 +1,76 @@
+# Estado de entrega y validación
+
+## Entregables preparados
+
+- Prompt maestro con Eisenhower, MIT, Kanban, proyectos y controles, gobierno y notificaciones.
+- Backlog: **88 historias**, **14 épicas**, **264 criterios de aceptación**, **352 subtareas** y **264 casos de prueba especificados**.
+- Versiones Markdown, CSV y JSON del backlog.
+- Guía de réplica para I+D, Ingeniería Concurrente y Gestión Tecnológica; plantillas operativas por área.
+- Diccionario de datos, matriz de permisos, estados y contrato de API propuesto.
+- Web autónoma, código fuente, instrucciones y pruebas.
+
+Los 264 casos son parte de la especificación del sistema productivo. No se declara que todos se hayan ejecutado ni que las 88 historias estén implementadas.
+
+## Matriz de alcance real
+
+| Función | Estado en esta entrega | Alcance productivo pendiente |
+|---|---|---|
+| Dashboard y filtros | Implementado localmente | Agregación autorizada en servidor, escala y cohortes |
+| Consulta del prompt y backlog | Implementada en web y archivos | Refinamiento con el equipo |
+| Tres áreas y selección de rol | Simulación local | Cuentas reales, sesiones y permisos de servidor |
+| Alta y seguimiento de actividad | Implementado localmente | Base compartida y concurrencia multiusuario |
+| Eisenhower | Cálculo de cuadrante por importancia y fecha | Override motivado y delegación con aceptación |
+| MIT | Máximo tres, resultados, evidencia, validación y sustitución | Excepciones de importancia, ordenación avanzada y revisión delegada |
+| Kanban | Arrastre y formulario; WIP inicial | Dependencias, límites configurables y excepciones autorizadas |
+| Proyectos | Plantillas por área y proyecto de ejemplo | CRUD de proyectos, dependencias y versionado de planes |
+| Controles | Copia por área, pesos y aprobación local | Fechas/responsables por control y revisores delegados |
+| Evidencias | Enlaces y versiones locales | Archivos privados, límites MIME y revisión de contenido |
+| Reprogramación | Solicitud completa, decisión, contador e historial | Transacción de base/outbox y control de concurrencia entre usuarios |
+| Cierre | Puerta por controles, evidencia y decisión | Separación real de funciones, cancelación y reapertura |
+| Auditoría | Historial local de demostración | Registro de solo anexado protegido en servidor |
+| Notificaciones | Vista previa y registro Simulada | Cuentas autorizadas, worker, envío real, webhooks y seguimiento |
+| CSV / JSON / Markdown | Descargas implementadas | Importadores específicos y XLSX productivo |
+| PDF | Impresión de vista desde navegador | Reporte ejecutivo generado en servidor |
+| Persistencia | localStorage del navegador | Base central, respaldo y recuperación institucional |
+| GitHub | Entregables listos para versionar en el repositorio solicitado | La confirmación remota de publicación se informa al entregar |
+
+## Validaciones ejecutadas
+
+**Ocho pruebas automatizadas de dominio, todas aprobadas**, con Node.js y sin dependencias de ejecución:
+
+1. Cuatro combinaciones de Eisenhower.
+2. Fechas civiles, cambio de año, diferencia de días y fecha inexistente.
+3. Solicitud, rechazo y aprobación de fecha sin alterar original.
+4. Conflicto de versión sin cambios parciales en aprobación.
+5. Cierre bloqueado sin controles, evidencia válida y autorización del supervisor.
+6. Máximo tres MIT, duplicados, importancia, resultado y ámbito.
+7. Transiciones, bloqueo completo y WIP.
+8. Ámbito de acceso, enlaces y neutralización de fórmulas CSV.
+
+**Nueve comprobaciones de interfaz aprobadas en Chrome headless**, sin errores JavaScript:
+
+1. Diez vistas navegables.
+2. Backlog filtrado por Eisenhower: siete historias y detalle de criterios.
+3. Jefatura I+D consulta su ámbito y crea una actividad.
+4. Solicitar fecha no cambia vigente; aprobar conserva original y aumenta contador.
+5. Cierre se bloquea sin controles; aprobar cuatro controles permite solicitar y aprobar cierre.
+6. Cuarta MIT del día rechazada.
+7. Notificación registrada exclusivamente como Simulada.
+8. Persistencia de la reprogramación y cierre al recargar.
+9. Navegación y resumen visibles a 390 px.
+
+Se inspeccionaron capturas de escritorio y móvil. Esto no sustituye una auditoría de accesibilidad ni pruebas productivas de seguridad, rendimiento, proveedores externos o sincronización multiusuario. No se enviaron mensajes reales.
+
+## Reproducibilidad
+
+```sh
+node scripts/sync-content.mjs
+node scripts/build.mjs
+node --test tests/*.test.mjs
+```
+
+La prueba opcional de interfaz está en `tests/ui-smoke.mjs`. Requiere Playwright disponible en el entorno y Chrome instalado; no es dependencia del sitio. Ejecutar `node tests/ui-smoke.mjs`; genera resultados y capturas en `work/ui-results/`, ignorado por Git. Si Playwright está en otra ubicación, usar `PLAYWRIGHT_MODULE` con su ruta importable. La prueba usa un perfil temporal aislado, nunca las sesiones personales del navegador.
+
+## Siguiente paso para operación real
+
+Validar el backlog con el supervisor y los tres jefes, acordar stack y alojamiento institucional, implementar P0 junto a sus habilitadores, conectar cuentas autorizadas y ejecutar el piloto de la guía. Las credenciales y políticas de oficina se configuran en el servidor; no se solicitan por documentos, código ni archivos públicos.

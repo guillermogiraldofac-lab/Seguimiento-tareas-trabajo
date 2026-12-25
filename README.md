@@ -1,0 +1,91 @@
+# Nexo · Seguimiento y gobernanza de tres áreas
+
+Prompt maestro, backlog detallado, plantillas replicables y prototipo web para **Investigación y Desarrollo**, **Ingeniería Concurrente** y **Gestión Tecnológica**.
+
+Integra Eisenhower para priorizar, hasta tres MIT para compromisos diarios, Kanban para flujo y puntos de control para cierre con evidencia. Conserva fecha original y vigente, justificación y observación de cambios y validación del supervisor.
+
+## Abrir la versión web
+
+Descarga el repositorio y abre **[index.html](index.html)** con un navegador moderno. El archivo contiene interfaz, documentos y backlog; no requiere instalación ni conexión a internet. Si tu navegador restringe almacenamiento bajo `file://`, usa el servidor local:
+
+```sh
+cd Seguimiento-tareas-trabajo
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Abre `http://127.0.0.1:8765`. El servidor local solo expone esta carpeta en tu equipo. En GitHub, un archivo HTML se muestra como código: **descárgalo para abrirlo**. Publicar un sitio accesible mediante una URL exige habilitar un servicio de hosting; subir código a GitHub no activa un sitio automáticamente.
+
+## Documentos y archivos
+
+| Entregable | Contenido |
+|---|---|
+| [Prompt maestro](docs/PROMPT-MAESTRO.md) | Instrucción lista para copiar en una herramienta de desarrollo |
+| [Backlog detallado](docs/BACKLOG.md) | 88 historias, 14 épicas, 264 criterios y 264 pruebas especificadas |
+| [Backlog CSV](data/backlog.csv) | Historias con sus campos detallados para hoja de cálculo o importación adaptada |
+| [Backlog JSON](data/backlog.json) | Estructura completa para automatizaciones e importaciones |
+| [Guía para los tres jefes](docs/GUIA-JEFES.md) | Rutina compartida, plantilla de actividad y controles propios de cada área |
+| [Especificación técnica](docs/ESPECIFICACION-TECNICA.md) | Diccionario, permisos, estados, arquitectura, contratos API y salida a producción |
+| [Plantilla de actividades CSV](data/plantilla-actividades.csv) | Ejemplos por área para completar; no es el backlog de desarrollo |
+| [Plantillas por área JSON](data/plantillas-areas.json) | Controles y criterios reutilizables |
+| [Estado de la entrega](docs/ESTADO-ENTREGA.md) | Alcance implementado, límites y validación ejecutada |
+
+La web permite leer, filtrar y descargar el backlog y el prompt. También permite probar actividades, MIT, cambios de fecha y revisión de controles con datos ficticios. Los enlaces `example.org` son referencias ilustrativas, no evidencias reales.
+
+## Qué funciona hoy
+
+- Dashboard local, tabla de actividades, filtros y búsqueda.
+- Cuatro cuadrantes calculados a partir de importancia y vencimiento.
+- Plan MIT por persona y día con máximo tres, evidencia de resultado, validación y sustitución motivada.
+- Kanban con arrastre y formulario alternativo; límite de tres En proceso por responsable.
+- Alta de actividades copiando los cuatro controles de su área.
+- Registro de avances, bloqueos, evidencias por enlace y aprobación de controles.
+- Solicitud y decisión de reprogramación con fecha original conservada e historial.
+- Solicitud y decisión de cierre condicionadas a controles y evidencia final.
+- Vista previa de mensajes y registro explícito de **simulaciones**, sin enviar.
+- Documentación, backlog navegable, descargas CSV/JSON/Markdown e impresión mediante el navegador.
+
+## Qué requiere implementación productiva
+
+**Esta entrega es un prototipo y una especificación, no un sistema multiusuario desplegado.** Los cambios se guardan en localStorage, exclusivamente en ese navegador y origen. El selector «Simular rol» no autentica ni protege información. No introducir datos reales, evidencia institucional, correos privados ni secretos.
+
+Faltan para operar con los tres jefes en simultáneo: API autenticada, permisos de servidor, base compartida, almacenamiento privado de archivos, worker de recordatorios, conexión real de correo personal/de oficina y WhatsApp y sus webhooks, delegación formal, overrides de urgencia, versiones de planes y plantillas, cancelación/reapertura, exportación Excel/PDF generada en servidor y reportes de cumplimiento por cohorte. Estas funciones están definidas en el backlog, no se presentan como implementadas.
+
+La impresión del navegador permite guardar un PDF de la vista; el CSV es compatible con hojas de cálculo y **no es un archivo XLSX**. La zona de la demo es la del navegador; el sistema productivo debe configurar zona IANA y calendario institucional de envío.
+
+## Replicar con los jefes
+
+1. Revisar [GUIA-JEFES.md](docs/GUIA-JEFES.md) con el supervisor.
+2. Copiar la plantilla de controles del área correspondiente al crear cada actividad.
+3. Completar responsables, fechas, entregable y criterios; definir importancia y próximas acciones.
+4. Escoger hasta tres resultados MIT por día y actualizar el tablero.
+5. Justificar cambios de fecha y solicitar decisiones del supervisor.
+6. Adjuntar evidencias y validar controles antes de solicitar cierre.
+
+En producción los tres jefes deben compartir una sola aplicación/base, con permisos por área. Copiar el HTML entre equipos crea demostraciones independientes; no sincroniza información.
+
+## Reconstruir y probar
+
+Requiere Node.js moderno con soporte de módulos y `node:test` (Node 20 o superior como base de trabajo; verificar política de soporte al desplegar). No hay paquetes externos ni `npm install`.
+
+```sh
+node scripts/build.mjs
+node --test tests/*.test.mjs
+```
+
+Fuente: `src/domain.mjs` contiene reglas, `src/app.mjs` la interacción, `src/styles.css` estilos y `src/content.js` una copia de los documentos y datos para el HTML autónomo. Si se modifica documentación o backlog, ejecutar `node scripts/sync-content.mjs` antes del build. `index.html` es el resultado versionado.
+
+## GitHub y hosting
+
+Destino solicitado: [guillermogiraldofac-lab/Seguimiento-tareas-trabajo](https://github.com/guillermogiraldofac-lab/Seguimiento-tareas-trabajo).
+
+El proyecto no incluye tokens ni valores reales de conexión. El prototipo es contenido estático y puede alojarse como tal. Habilitar Pages u otro hosting requiere revisar visibilidad y disponibilidad en el plan; no implica tener autenticación, datos compartidos ni procesos de envío. No se habilita publicación pública automáticamente con este repositorio.
+
+## Referencias metodológicas y de integración
+
+- [Matriz de Eisenhower · Asana](https://asana.com/es/resources/eisenhower-matrix): separación de importancia y urgencia.
+- [Trello](https://trello.com/es) y [contexto Kanban](https://es.wikipedia.org/wiki/Kanban): inspiración de tableros; no se integra con esos servicios en esta entrega.
+- [Todoist](https://www.todoist.com/es) y [Microsoft To Do](https://to-do.office.com/tasks/): referencias de listas de trabajo.
+- [Microsoft Graph sendMail](https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0): permisos de envío y respuesta 202, que no acredita entrega.
+- [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform): API y estados por webhook.
+
+Las MIT se incorporan conforme al método solicitado por el usuario. No se reutilizan interfaces, marcas gráficas ni código de los productos citados.

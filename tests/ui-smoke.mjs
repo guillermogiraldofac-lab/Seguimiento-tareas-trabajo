@@ -10,18 +10,18 @@ const browser=await chromium.launch({headless:true,channel:'chrome'});
 const page=await browser.newPage({viewport:{width:1480,height:1050},locale:'es-ES',timezoneId:'America/Bogota'});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const log=[];
-const snapshot=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('nexo-governance-demo-v1')));
+const snapshot=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('nexo-governance-demo-v2')));
 const nav=async name=>{await page.locator(`.navbtn[data-id="${name}"]`).click();};
 try{
  await page.goto('file://'+root+'/index.html');await page.getByRole('heading',{name:'Resumen ejecutivo',exact:true}).waitFor();
  await page.screenshot({path:artifacts+'/vista-dashboard.png',fullPage:true});
- for(const v of ['activities','matrix','mit','kanban','projects','approvals','notifications','backlog','docs','dashboard']){await nav(v);assert.ok(await page.locator('#page-content').innerText());}
- log.push('Navegación: diez vistas cargan sin errores JavaScript.');
+ for(const v of ['boards','activities','matrix','mit','kanban','projects','approvals','notifications','backlog','docs','dashboard']){await nav(v);assert.ok(await page.locator('#page-content').innerText());}
+ log.push('Navegación: once vistas cargan sin errores JavaScript.');
  await nav('backlog');await page.locator('#epic-filter').selectOption('EIS');assert.equal(await page.locator('details.requirement').count(),7);await page.locator('details.requirement').first().locator('summary').click();assert.ok((await page.locator('details.requirement').first().innerText()).includes('Criterios de aceptación'));
  log.push('Backlog: filtro de Eisenhower muestra siete historias y despliega sus criterios.');
- await page.locator('#persona').selectOption('ID');await nav('activities');assert.equal(await page.locator('tbody tr').count(),4);
+ await page.locator('#persona').selectOption('ID');await nav('activities');assert.equal(await page.locator('tbody tr').count(),5);
  await page.locator('[data-action="new"]').click();let f=page.locator('#new-task');await f.locator('[name=responsible]').fill('Responsable prueba');await f.locator('[name=title]').fill('Actividad piloto de validación UI');await f.locator('[name=deliverable]').fill('Informe de prueba verificable');await f.locator('[name=importanceReason]').fill('Valida el flujo de gobernanza');const original=await f.locator('[name=due]').inputValue();await f.getByRole('button',{name:'Crear actividad'}).click();let s=await snapshot();const created=s.tasks.find(t=>t.title==='Actividad piloto de validación UI');assert.equal(created.area,'ID');
- log.push('Rol: jefatura I+D ve cuatro actividades iniciales y crea una nueva en su área.');
+ log.push('Rol: jefatura I+D ve cuatro actividades iniciales y la general; crea una nueva en su área.');
  await page.locator('[data-action="date-form"]').click();f=page.locator('[data-form=date-request]');await f.locator('[name=proposed]').fill('2027-12-31');for(const [key,val] of Object.entries({reason:'Cambio del plan de prueba',justification:'Se requiere otra validación',observation:'Se conserva la fecha inicial',impact:'Revisión adicional',corrective:'Reservar capacidad'}))await f.locator(`[name=${key}]`).fill(val);await f.getByRole('button',{name:'Registrar solicitud'}).click();s=await snapshot();assert.equal(s.tasks.find(t=>t.id===created.id).due,original);await page.locator('[data-action=close]').click();
  await page.locator('#persona').selectOption('SUP');await nav('approvals');await page.locator(`[data-action=detail][data-id="${created.id}"]`).click();f=page.locator('[data-form=date-decision]');await f.locator('[name=note]').fill('Impacto y acción revisados');await f.locator('[value=approve]').click();s=await snapshot();let t=s.tasks.find(t=>t.id===created.id);assert.equal(t.original,original);assert.equal(t.due,'2027-12-31');assert.equal(t.reprogrammed,1);
  log.push('Fechas: solicitud no cambia vigente; aprobación conserva original, cambia vigente y aumenta contador.');

@@ -14,7 +14,7 @@ Los identificadores productivos son UUID o equivalentes estables. `creado_utc`, 
 
 | Entidad | Campos y tipo | Restricción / significado |
 |---|---|---|
-| Área | id UUID; código enum ID/IC/GT; nombre texto; activa boolean | Código único; catálogo inicial fijo |
+| Área | id UUID; código enum ID/IC/GT/SP; nombre texto; activa boolean | Código único; catálogo inicial fijo |
 | Usuario | id; correo texto; nombre texto; rol enum SUP/JEFE/RESP; área_id FK nullable; activo boolean; zona IANA | Área obligatoria para jefe; correo normalizado único |
 | Jefatura | id; área_id; usuario_id; desde/hasta timestamptz | Un jefe titular vigente por área; historial |
 | Suplencia | id; área_id; suplente_id; desde/hasta; autorizado_por | Intervalos válidos y autorización explícita |
@@ -22,7 +22,7 @@ Los identificadores productivos son UUID o equivalentes estables. `creado_utc`, 
 | Proyecto | id; código; área_id; jefe_id; nombre; objetivo; entregable; inicio/fin date; estado | Fin ≥ inicio; área propietaria única |
 | Plantilla | id; área_id; versión entero; nombre; activa | Versión inmutable una vez usada |
 | PlantillaControl | id; plantilla_id; nombre; criterio; peso decimal; obligatorio boolean | Suma de pesos 100 por versión |
-| Actividad | id; código; proyecto_id; área_id; responsable_id; título; descripción; entregable | Código único; responsable principal obligatorio |
+| Actividad | id; código; proyecto_id; área_id nullable; cuadro enum ID/IC/GT/SP/GEN/JC; responsable_id; título; descripción; entregable | Código único; responsable principal obligatorio |
 | Actividad: fechas | inicio date; fecha_original date; fecha_vigente date; versión_fecha entero | Original inmutable; vigente ≥ inicio |
 | Actividad: clasificación | importante boolean; motivo_importancia texto; obligación boolean; prioridad enum alta/media/baja | Importancia fundamentada; prioridad distinta a cuadrante |
 | OverrideUrgencia | id; actividad_id; valor boolean; motivo; autor_id; expira timestamptz | Conserva sugerencia y anula override al expirar |
@@ -57,7 +57,7 @@ Los identificadores productivos son UUID o equivalentes estables. `creado_utc`, 
 
 | Acción | Supervisor | Jefe | Responsable con cuenta | Contacto sin cuenta |
 |---|---|---|---|---|
-| Consultar | Tres áreas | Su área | Sus actividades autorizadas | No |
+| Consultar | Cuatro áreas | Su área | Sus actividades autorizadas | No |
 | Crear proyecto / actividad | Sí | Su área | No | No |
 | Reportar avance / evidencia | Sí | Su área | Sus actividades | No; reporta jefe |
 | Proponer reprogramación | Sí, requiere otro revisor autorizado si aplica separación | Su área | Propuesta vía jefe | No |
@@ -68,7 +68,7 @@ Los identificadores productivos son UUID o equivalentes estables. `creado_utc`, 
 | Recibir notificaciones | Si configurado | Si configurado | Si configurado | Sí, canal autorizado |
 | Exportar | Consolidado | Su área | Sus datos si se habilita | No |
 
-En el prototipo, el selector de persona permite demostrar al supervisor y los tres jefes; no implementa usuarios responsables ni autenticación. El supervisor puede simular la creación de una solicitud y su decisión para recorrer la demostración. En producción debe aplicarse separación de solicitante y aprobador con suplente/revisor autorizado cuando el supervisor origine una solicitud.
+En el prototipo, el selector de persona permite demostrar al supervisor y los cuatro jefes; no implementa usuarios responsables ni autenticación. El supervisor puede simular la creación de una solicitud y su decisión para recorrer la demostración. En producción debe aplicarse separación de solicitante y aprobador con suplente/revisor autorizado cuando el supervisor origine una solicitud.
 
 ## Estados y transiciones
 
@@ -92,7 +92,8 @@ Base `/api/v1`, JSON, sesión autenticada. Rutas como contrato para el backend p
 | Método / ruta | Entrada clave | Resultado y validación |
 |---|---|---|
 | GET /me | Sesión | Rol, área y permisos efectivos |
-| GET /areas | Filtros permitidos | Áreas visibles |
+| GET /areas | Filtros permitidos | Cuatro áreas visibles según permiso |
+| GET /boards | Sesión y ámbito | Seis cuadros; GEN y JC no son áreas adicionales |
 | POST /projects | Área, objetivo, entregable, fechas | 201 + ID y versión |
 | GET /activities | Área, proyecto, estado, fecha, texto, cursor | Página, siguiente cursor y corte |
 | POST /activities | Campos obligatorios | 201, original=vigente, auditoría |
@@ -139,10 +140,13 @@ Cada historia tiene T1 positivo, T2 negativo y T3 consistencia/ámbito en `BACKL
 
 Piloto productivo: un supervisor, un jefe por área, al menos dos actividades por área, controles y evidencias de prueba, una reprogramación rechazada y otra aprobada, bloqueo, delegación aceptada y rechazada, tres MIT y una cuarta rechazada, cierre devuelto y aprobado. Probar dos workers concurrentes, webhook duplicado/fuera de orden, timeout ambiguo, conexión revocada y límites de horario. Comprobar accesos directos a IDs y archivos de otra área. Verificar respaldo con restauración de base y archivos.
 
-Documentar evidencia, fecha, entorno, resultado, requisito, responsable y defectos abiertos. El supervisor y los tres jefes firman aceptación de su ámbito. No declarar pendientes como terminados por tener una maqueta visible.
+Documentar evidencia, fecha, entorno, resultado, requisito, responsable y defectos abiertos. El supervisor y los cuatro jefes firman aceptación de su ámbito. No declarar pendientes como terminados por tener una maqueta visible.
 
 ## Publicación y operación
 
 Esta entrega se versiona en el repositorio solicitado. `index.html` puede abrirse localmente o publicarse como sitio estático. GitHub Pages debe habilitarse expresamente por el propietario con la visibilidad apropiada: no asumir que la privacidad del repositorio implica privacidad del sitio ni que un plan permite cualquier combinación. El sitio solo lleva datos ficticios; la aplicación de producción debe usar hosting autenticado, API, base, almacenamiento y worker separados. El README diferencia estado actual y objetivo.
 
 Fuentes verificadas para el contrato de mensajería: [Microsoft Graph sendMail](https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0) y [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform). Los permisos y las plantillas se verifican de nuevo al implementar la integración concreta.
+
+
+La ampliación vigente se define en SEIS-CUADROS.md: cuadro propietario distinto de área, estado Por confirmar, conservación de fechas de fuente, exclusiones trazables y separación de código público y datos locales.

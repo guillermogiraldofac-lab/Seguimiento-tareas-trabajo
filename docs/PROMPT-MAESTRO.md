@@ -1,10 +1,10 @@
-# Prompt maestro — Gobernanza de tres áreas
+# Prompt maestro — Gobernanza de cuatro áreas
 
-Actúa como equipo de producto, arquitectura, desarrollo full stack, UX, calidad e implementación. Construye una aplicación web de gobernanza y seguimiento de actividades para un supervisor y sus tres jefes de área. Entrega código ejecutable, documentación y pruebas de las reglas críticas. Usa este documento y el backlog adjunto como contrato de alcance; identifica cada implementación con su ID de requisito.
+Actúa como equipo de producto, arquitectura, desarrollo full stack, UX, calidad e implementación. Construye una aplicación web de gobernanza y seguimiento de actividades para un supervisor y sus cuatro jefes de área. Entrega código ejecutable, documentación y pruebas de las reglas críticas. Usa este documento y el backlog adjunto como contrato de alcance; identifica cada implementación con su ID de requisito.
 
 ## 1. Propósito y alcance
 
-Necesito saber qué importa, qué debemos hacer hoy, cómo fluye el trabajo y con qué evidencia se puede cerrar. Centraliza el trabajo de Investigación y Desarrollo (I+D), Ingeniería Concurrente (IC) y Gestión Tecnológica (GT). Estas son las únicas áreas habilitadas inicialmente. Cada una tiene un jefe que suministra información y responde por su actualización. El supervisor tiene gobernanza sobre las tres.
+Necesito saber qué importa, qué debemos hacer hoy, cómo fluye el trabajo y con qué evidencia se puede cerrar. Centraliza el trabajo de Investigación y Desarrollo (I+D), Ingeniería Concurrente (IC), Gestión Tecnológica (GT) y Sección Planeación (SP). Además, hay dos cuadros de coordinación: Tareas generales y Jefe del Centro. En total son seis cuadros. Generales y Jefatura no son áreas adicionales. La especificación SEIS-CUADROS.md prevalece para importación, depuración y datos locales. Cada una tiene un jefe que suministra información y responde por su actualización. El supervisor tiene gobernanza sobre las cuatro.
 
 No confundas el backlog de desarrollo de esta aplicación con las actividades operativas que mis jefes registrarán dentro de ella. Ambos deben tener plantillas independientes.
 
@@ -16,7 +16,7 @@ Organiza la aplicación en: Resumen ejecutivo; Actividades; Matriz Eisenhower; M
 - Jefe de área: crea y actualiza actividades y proyectos de su área, asigna responsables, registra avances, clasifica prioridades, gestiona puntos de control y solicita reprogramaciones, cierre y cancelación. No puede aprobar sus propias solicitudes.
 - Responsable con acceso: actualiza únicamente las actividades asignadas, sus avances y evidencias; propone cierres y cambios a través del jefe. El responsable sin cuenta sigue siendo un contacto notificable y el jefe actualiza por él.
 - No permitas autorregistro de supervisor ni escalamiento de privilegios. Aplica permisos en servidor, consultas, exportaciones y descargas, no solo en la interfaz. Los contactos y teléfonos no se publican.
-- Hay un responsable principal por actividad; colaboradores opcionales. Una actividad tiene un área propietaria. La participación de otra área se modela como dependencia o colaboración autorizada, sin abrir todo su tablero.
+- Hay un responsable principal por actividad; colaboradores opcionales. Una actividad tiene un cuadro propietario; el área es obligatoria para ID, IC, GT y SP y puede quedar vacía en Generales y Jefe del Centro. La participación de otra área se modela como dependencia o colaboración autorizada, sin abrir todo su tablero.
 
 ## 3. Método integrado de priorización
 
@@ -55,6 +55,7 @@ Jerarquía: Área → Proyecto → Actividad → Punto de control. Cada proyecto
 Plantillas iniciales, adaptables sin eliminar la trazabilidad:
 - I+D: problema e hipótesis aprobados; protocolo/plan experimental; resultados y análisis; informe y decisión técnica.
 - IC: requisitos y revisión interdisciplinaria; interfaces y riesgos; diseño/prototipo verificado; expediente técnico y transferencia.
+- Planeación: requerimiento recibido; responsables y plan; seguimiento documentado; entrega y cierre.
 - GT: necesidad y alcance; vigilancia y alternativas; evaluación/adopción o transferencia; registro de resultados y lecciones.
 
 Usa plantillas al crear, copiando una versión al proyecto o actividad. Cambiar la plantilla no altera instancias existentes. Cambiar controles o pesos tras iniciar requiere motivo y aprobación si modifica el compromiso de aceptación.
@@ -112,7 +113,7 @@ Pruebas obligatorias: acceso entre áreas, máximo tres MIT, cálculo Q1–Q4, W
 1. Base: áreas, permisos, proyectos, actividades, controles y auditoría.
 2. Ejecución: Eisenhower, MIT, listas, Kanban, WIP y aprobaciones.
 3. Integraciones: cuentas remitentes, correo, WhatsApp, outbox y worker.
-4. Gobierno: reportes, exportaciones, recuperación y piloto con las tres áreas.
+4. Gobierno: reportes, exportaciones, recuperación y piloto con las cuatro áreas.
 
 Una historia está terminada cuando satisface sus criterios, tiene pruebas críticas, permisos verificados, migración/documentación aplicables y evidencia de validación. «Interfaz lista» no equivale a integración operativa. Mantén una matriz implementado / demostrado / pendiente. Una web estática o GitHub Pages sirve para documentación y demostración; autenticación real, datos compartidos, evidencias privadas y recordatorios requieren backend y despliegue propios.
 

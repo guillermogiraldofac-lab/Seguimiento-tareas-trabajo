@@ -17,7 +17,7 @@ Los 264 casos son parte de la especificación del sistema productivo. No se decl
 |---|---|---|
 | Dashboard y filtros | Implementado localmente | Agregación autorizada en servidor, escala y cohortes |
 | Consulta del prompt y backlog | Implementada en web y archivos | Refinamiento con el equipo |
-| Tres áreas y selección de rol | Simulación local | Cuentas reales, sesiones y permisos de servidor |
+| Cuatro áreas y selección de rol | Simulación local | Cuentas reales, sesiones y permisos de servidor |
 | Alta y seguimiento de actividad | Implementado localmente | Base compartida y concurrencia multiusuario |
 | Eisenhower | Cálculo de cuadrante por importancia y fecha | Override motivado y delegación con aceptación |
 | MIT | Máximo tres, resultados, evidencia, validación y sustitución | Excepciones de importancia, ordenación avanzada y revisión delegada |
@@ -73,4 +73,15 @@ La prueba opcional de interfaz está en `tests/ui-smoke.mjs`. Requiere Playwrigh
 
 ## Siguiente paso para operación real
 
-Validar el backlog con el supervisor y los tres jefes, acordar stack y alojamiento institucional, implementar P0 junto a sus habilitadores, conectar cuentas autorizadas y ejecutar el piloto de la guía. Las credenciales y políticas de oficina se configuran en el servidor; no se solicitan por documentos, código ni archivos públicos.
+Validar el backlog con el supervisor y los cuatro jefes, acordar stack y alojamiento institucional, implementar P0 junto a sus habilitadores, conectar cuentas autorizadas y ejecutar el piloto de la guía. Las credenciales y políticas de oficina se configuran en el servidor; no se solicitan por documentos, código ni archivos públicos.
+
+
+## Versión 2 — cuatro áreas y seis cuadros
+
+El backlog vigente tiene **102 historias en 16 épicas**, **306 criterios** y **306 pruebas especificadas**. Las cifras de la primera parte documentan la entrega inicial. El registro real del usuario se conserva en una copia local externa al repositorio público.
+
+La ampliación incorpora el cuadro de Planeación, Generales y Jefe del Centro como categorías distintas, procedencia de importación, fechas sin inferencias, estado Por confirmar y exclusión trazable por marcas de cumplimiento. Las prioridades desconocidas permanecen sin clasificar.
+
+Validación ejecutada: **14 pruebas automatizadas de dominio y límites de compilación**, todas aprobadas; **nueve comprobaciones de interfaz de la demostración pública** y **nueve de la copia local**, todas aprobadas. La copia local no efectuó solicitudes HTTP externas durante su prueba. El libro de seis hojas se reabrió para comprobar estructura y ausencia de errores de celda; no contiene fórmulas.
+
+Estos resultados corresponden al prototipo. No acreditan permisos de servidor, integraciones de mensajería, cifrado propio de archivos ni uso multiusuario.

@@ -1,8 +1,8 @@
-# Guía replicable para los tres jefes de área
+# Guía replicable para los cuatro jefes de área
 
 ## Un solo espacio de gobernanza
 
-Los tres jefes trabajan en la misma aplicación y base de producción, cada uno dentro de su área. Replicar significa copiar la plantilla de trabajo por proyecto o actividad, conservando IDs únicos y versión de plantilla. No crear tres bases desconectadas. Los nombres de responsables y correos del piloto deben ser acordados; los ejemplos de la web son ficticios.
+Los cuatro jefes trabajan en la misma aplicación y base de producción, cada uno dentro de su área. Replicar significa copiar la plantilla de trabajo por proyecto o actividad, conservando IDs únicos y versión de plantilla. No crear cuatro bases desconectadas. Los nombres de responsables y correos del piloto deben ser acordados; los ejemplos de la web son ficticios.
 
 ## Rutina compartida
 
@@ -79,7 +79,7 @@ Todos los controles son obligatorios inicialmente; responsable, revisor y fechas
 
 ## Lista de verificación del piloto
 
-- [ ] Tres jefes y supervisor verifican accesos.
+- [ ] Cuatro jefes y supervisor verifican accesos.
 - [ ] Cada área crea un proyecto con dos actividades y sus controles.
 - [ ] Cada jefe clasifica Q1–Q4 y selecciona hasta tres MIT.
 - [ ] Se rechaza una cuarta MIT y un cierre sin evidencia.
@@ -89,3 +89,11 @@ Todos los controles son obligatorios inicialmente; responsable, revisor y fechas
 - [ ] Supervisor valida cierre y cesan recordatorios pendientes.
 - [ ] Se comprueban reporte original/vigente y exportaciones.
 - [ ] Se registra acta de aceptación con pendientes, responsables y fechas de resolución.
+
+## Cuarto cuadro de área — Sección Planeación
+
+Planeación usa SP y tiene jefe propio. Plantilla inicial: requerimiento y alcance (20 %); plan y responsables (25 %); seguimiento documentado (35 %); entrega y validación (20 %). Al copiar, acordar criterios, fechas, responsables y evidencias; no inferirlos de un TXT incompleto.
+
+## Dos cuadros de coordinación
+
+Tareas generales (GEN) reúne compromisos compartidos; Jefe del Centro (JC) reúne los compromisos del supervisor. No son áreas adicionales. Ver SEIS-CUADROS.md para importación, visibilidad y exclusión de actividades realizadas.

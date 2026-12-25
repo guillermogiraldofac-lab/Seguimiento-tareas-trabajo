@@ -1,5 +1,6 @@
-export const AREAS = {ID:'Investigación y Desarrollo', IC:'Ingeniería Concurrente', GT:'Gestión Tecnológica'};
-export const STATES = ['Pendiente','En proceso','Bloqueada','En revisión de cierre','Completada','Cancelada'];
+export const AREAS = {ID:'Investigación y Desarrollo', IC:'Ingeniería Concurrente', GT:'Gestión Tecnológica', SP:'Sección Planeación'};
+export const BOARDS = {...AREAS, GEN:'Tareas generales', JC:'Jefe del Centro'};
+export const STATES = ['Por confirmar','Pendiente','En proceso','Bloqueada','En revisión de cierre','Completada','Cancelada'];
 export function todayLocal(now = new Date()) { return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; }
 export function dayNumber(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) throw Error('Fecha inválida. Usa AAAA-MM-DD.');
@@ -9,17 +10,17 @@ export function dayNumber(value) {
 }
 export function daysBetween(from,to){return dayNumber(to)-dayNumber(from);}
 export function addDays(value,days){return new Date((dayNumber(value)+days)*86400000).toISOString().slice(0,10);}
-export function openTask(t){return !['Completada','Cancelada'].includes(t.status);}
-export function quadrant(t,today,threshold=3){return t.important ? (daysBetween(today,t.due)<=threshold?'Q1':'Q2') : (daysBetween(today,t.due)<=threshold?'Q3':'Q4');}
+export function openTask(t){return !t.excluded&&!['Por confirmar','Completada','Cancelada'].includes(t.status);}
+export function quadrant(t,today,threshold=3){if(typeof t.important!=='boolean'||!t.due)return 'SC';return t.important ? (daysBetween(today,t.due)<=threshold?'Q1':'Q2') : (daysBetween(today,t.due)<=threshold?'Q3':'Q4');}
 export function progress(t){if(t.status==='Completada')return 100;if(!t.checks?.length)return null;return Math.min(99,t.checks.filter(c=>c.status==='approved').reduce((sum,c)=>sum+c.weight,0));}
 export function validURL(value){try {const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!!u.hostname;}catch{return false;}}
-export function canAccess(persona,t){return persona==='SUP'||persona===t.area;}
+export function canAccess(persona,t){const board=t.board||t.area;return persona==='SUP'||persona===board||board==='GEN';}
 export function audit(t,actor,action,detail){t.history ||= [];t.history.unshift({at:new Date().toISOString(),actor,action,detail});}
 export function requestDate(t,payload,actor){
   if(!openTask(t))throw Error('La actividad está cerrada.');
   if(t.dateRequests.some(r=>r.status==='Pendiente'))throw Error('Ya hay una solicitud pendiente.');
   dayNumber(payload.proposed);
-  if(payload.proposed===t.due||daysBetween(t.start,payload.proposed)<0)throw Error('La propuesta debe ser distinta y posterior o igual al inicio.');
+  if(payload.proposed===t.due||(t.start&&daysBetween(t.start,payload.proposed)<0))throw Error('La propuesta debe ser distinta y posterior o igual al inicio.');
   for(const k of ['reason','justification','observation','impact','corrective'])if(!payload[k]?.trim())throw Error('Completa motivo, justificación, observación, impacto y acción correctiva.');
   t.dateRequests.unshift({...payload,id:globalThis.crypto.randomUUID(),previous:t.due,version:t.dateVersion,status:'Pendiente',actor,at:new Date().toISOString()});
   audit(t,actor,'Solicitud de fecha',`${t.due} → ${payload.proposed}. ${payload.justification}`);
@@ -30,7 +31,7 @@ export function decideDate(t,id,approve,actor,note){
   if(r.version!==t.dateVersion||r.previous!==t.due)throw Error('Conflicto de versión. Recarga la actividad.');
   if(!note?.trim())throw Error('Registra la observación de la decisión.');
   if(!openTask(t))throw Error('No se reprograma una actividad cerrada.');
-  if(approve){t.due=r.proposed;t.dateVersion++;t.reprogrammed++;}
+  if(approve){t.due=r.proposed;t.dateVersion++;if(r.previous)t.reprogrammed++;}
   Object.assign(r,{status:approve?'Aprobada':'Rechazada',decisionNote:note,decidedBy:actor,decidedAt:new Date().toISOString()});
   audit(t,actor,approve?'Fecha aprobada':'Fecha rechazada',`${r.previous} → ${r.proposed}. ${note}`);
 }

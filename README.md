@@ -1,6 +1,6 @@
-# Nexo · Seguimiento y gobernanza de tres áreas
+# Nexo · Seguimiento y gobernanza de cuatro áreas y seis cuadros
 
-Prompt maestro, backlog detallado, plantillas replicables y prototipo web para **Investigación y Desarrollo**, **Ingeniería Concurrente** y **Gestión Tecnológica**.
+Prompt maestro, backlog detallado, plantillas replicables y prototipo web para **Investigación y Desarrollo**, **Ingeniería Concurrente**, **Gestión Tecnológica** y **Sección Planeación**. Los otros dos cuadros son **Tareas generales** y **Jefe del Centro**.
 
 Integra Eisenhower para priorizar, hasta tres MIT para compromisos diarios, Kanban para flujo y puntos de control para cierre con evidencia. Conserva fecha original y vigente, justificación y observación de cambios y validación del supervisor.
 
@@ -20,16 +20,22 @@ Abre `http://127.0.0.1:8765`. El servidor local solo expone esta carpeta en tu e
 | Entregable | Contenido |
 |---|---|
 | [Prompt maestro](docs/PROMPT-MAESTRO.md) | Instrucción lista para copiar en una herramienta de desarrollo |
-| [Backlog detallado](docs/BACKLOG.md) | 88 historias, 14 épicas, 264 criterios y 264 pruebas especificadas |
+| [Backlog detallado](docs/BACKLOG.md) | 102 historias, 16 épicas, 306 criterios y 306 pruebas especificadas |
 | [Backlog CSV](data/backlog.csv) | Historias con sus campos detallados para hoja de cálculo o importación adaptada |
 | [Backlog JSON](data/backlog.json) | Estructura completa para automatizaciones e importaciones |
-| [Guía para los tres jefes](docs/GUIA-JEFES.md) | Rutina compartida, plantilla de actividad y controles propios de cada área |
+| [Guía para los cuatro jefes](docs/GUIA-JEFES.md) | Rutina compartida, plantilla de actividad y controles propios de cada área |
 | [Especificación técnica](docs/ESPECIFICACION-TECNICA.md) | Diccionario, permisos, estados, arquitectura, contratos API y salida a producción |
 | [Plantilla de actividades CSV](data/plantilla-actividades.csv) | Ejemplos por área para completar; no es el backlog de desarrollo |
 | [Plantillas por área JSON](data/plantillas-areas.json) | Controles y criterios reutilizables |
 | [Estado de la entrega](docs/ESTADO-ENTREGA.md) | Alcance implementado, límites y validación ejecutada |
 
 La web permite leer, filtrar y descargar el backlog y el prompt. También permite probar actividades, MIT, cambios de fecha y revisión de controles con datos ficticios. Los enlaces `example.org` son referencias ilustrativas, no evidencias reales.
+
+## Seis cuadros y datos del usuario
+
+La vista «Seis cuadros de tareas» separa las cuatro áreas de Generales y Jefe del Centro. Planeación tiene una persona de demostración propia. Las tareas importadas sin marcas visuales quedan Por confirmar hasta validarse; ese estado no genera recordatorios ni se cuenta como compromiso abierto validado.
+
+[SEIS-CUADROS.md](docs/SEIS-CUADROS.md) explica la ampliación, la depuración y la compilación local. El repositorio contiene solamente ejemplos ficticios; los cuadros reales, el Excel y los CSV personales se entregan fuera de esta carpeta y no se suben. El constructor bloquea salidas con datos locales dentro del proyecto público.
 
 ## Qué funciona hoy
 
@@ -48,7 +54,7 @@ La web permite leer, filtrar y descargar el backlog y el prompt. También permit
 
 **Esta entrega es un prototipo y una especificación, no un sistema multiusuario desplegado.** Los cambios se guardan en localStorage, exclusivamente en ese navegador y origen. El selector «Simular rol» no autentica ni protege información. No introducir datos reales, evidencia institucional, correos privados ni secretos.
 
-Faltan para operar con los tres jefes en simultáneo: API autenticada, permisos de servidor, base compartida, almacenamiento privado de archivos, worker de recordatorios, conexión real de correo personal/de oficina y WhatsApp y sus webhooks, delegación formal, overrides de urgencia, versiones de planes y plantillas, cancelación/reapertura, exportación Excel/PDF generada en servidor y reportes de cumplimiento por cohorte. Estas funciones están definidas en el backlog, no se presentan como implementadas.
+Faltan para operar con los cuatro jefes en simultáneo: API autenticada, permisos de servidor, base compartida, almacenamiento privado de archivos, worker de recordatorios, conexión real de correo personal/de oficina y WhatsApp y sus webhooks, delegación formal, overrides de urgencia, versiones de planes y plantillas, cancelación/reapertura, exportación Excel/PDF generada en servidor y reportes de cumplimiento por cohorte. Estas funciones están definidas en el backlog, no se presentan como implementadas.
 
 La impresión del navegador permite guardar un PDF de la vista; el CSV es compatible con hojas de cálculo y **no es un archivo XLSX**. La zona de la demo es la del navegador; el sistema productivo debe configurar zona IANA y calendario institucional de envío.
 
@@ -61,13 +67,15 @@ La impresión del navegador permite guardar un PDF de la vista; el CSV es compat
 5. Justificar cambios de fecha y solicitar decisiones del supervisor.
 6. Adjuntar evidencias y validar controles antes de solicitar cierre.
 
-En producción los tres jefes deben compartir una sola aplicación/base, con permisos por área. Copiar el HTML entre equipos crea demostraciones independientes; no sincroniza información.
+En producción los cuatro jefes deben compartir una sola aplicación/base, con permisos por área. Copiar el HTML entre equipos crea demostraciones independientes; no sincroniza información.
 
 ## Reconstruir y probar
 
 Requiere Node.js moderno con soporte de módulos y `node:test` (Node 20 o superior como base de trabajo; verificar política de soporte al desplegar). No hay paquetes externos ni `npm install`.
 
 ```sh
+node scripts/export-backlog.mjs
+node scripts/sync-content.mjs
 node scripts/build.mjs
 node --test tests/*.test.mjs
 ```

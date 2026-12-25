@@ -5,14 +5,14 @@
     "epic_name": "Gobierno, usuarios y permisos",
     "priority": "P0",
     "release": "MVP",
-    "title": "Catálogo de las tres áreas",
+    "title": "Catálogo de las cuatro áreas",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito catálogo de las tres áreas para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito catálogo de las cuatro áreas para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
-      "Solo I+D, IC y GT están activas al iniciar"
+      "Solo I+D, IC, GT y Planeación están activas al iniciar"
     ],
     "acceptance": [
-      "Dado un usuario autorizado y datos válidos, cuando ejecuta el flujo: Al iniciar se ven las tres áreas con su nombre completo.",
+      "Dado un usuario autorizado y datos válidos, cuando ejecuta el flujo: Al iniciar se ven las cuatro áreas con su nombre completo.",
       "Dado un caso inválido o de borde: Un código de área inexistente se rechaza sin crear actividad.",
       "Al recargar y consultar desde otra vista autorizada se conserva el mismo resultado; las acciones rechazadas no producen cambios parciales."
     ],
@@ -23,7 +23,7 @@
     ],
     "dependencies": [],
     "tasks": [
-      "Definir contrato y validaciones para catálogo de las tres áreas.",
+      "Definir contrato y validaciones para catálogo de las cuatro áreas.",
       "Implementar persistencia y autorización sobre area.id.",
       "Construir interacción, estados vacíos, carga y error con mensajes en español.",
       "Verificar GOB-01-T1, GOB-01-T2 y GOB-01-T3 y anexar evidencia de validación."
@@ -31,7 +31,7 @@
     "tests": [
       {
         "id": "GOB-01-T1",
-        "scenario": "Al iniciar se ven las tres áreas con su nombre completo",
+        "scenario": "Al iniciar se ven las cuatro áreas con su nombre completo",
         "expected": "Se cumple el criterio positivo y persiste el resultado."
       },
       {
@@ -56,9 +56,9 @@
     "epic_name": "Gobierno, usuarios y permisos",
     "priority": "P0",
     "release": "MVP",
-    "title": "Asignación de tres jefes",
+    "title": "Asignación de cuatro jefes",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito asignación de tres jefes para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito asignación de cuatro jefes para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Un jefe activo por área y una persona puede suplirse con vigencia"
     ],
@@ -76,7 +76,7 @@
       "GOB-01"
     ],
     "tasks": [
-      "Definir contrato y validaciones para asignación de tres jefes.",
+      "Definir contrato y validaciones para asignación de cuatro jefes.",
       "Implementar persistencia y autorización sobre area.jefe_id.",
       "Construir interacción, estados vacíos, carga y error con mensajes en español.",
       "Verificar GOB-02-T1, GOB-02-T2 y GOB-02-T3 y anexar evidencia de validación."
@@ -111,7 +111,7 @@
     "release": "MVP",
     "title": "Acceso por área en servidor",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito acceso por área en servidor para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito acceso por área en servidor para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cada jefe escribe y consulta solo su área; supervisor consolida"
     ],
@@ -163,7 +163,7 @@
     "release": "MVP",
     "title": "Responsables con y sin cuenta",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito responsables con y sin cuenta para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito responsables con y sin cuenta para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "El contacto puede existir sin credenciales; no hereda acceso"
     ],
@@ -217,7 +217,7 @@
     "release": "MVP",
     "title": "Sesiones e invitaciones",
     "actor": "Usuario con acceso",
-    "story": "Como usuario con acceso, necesito sesiones e invitaciones para mantener compromisos verificables de las tres áreas.",
+    "story": "Como usuario con acceso, necesito sesiones e invitaciones para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Invitaciones limitadas, expirables y rol asignado por supervisor"
     ],
@@ -271,7 +271,7 @@
     "release": "R1",
     "title": "Suplencia y desactivación",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito suplencia y desactivación para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito suplencia y desactivación para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Suplencias tienen intervalo y revocación auditada"
     ],
@@ -325,7 +325,7 @@
     "release": "MVP",
     "title": "Crear proyecto por área",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito crear proyecto por área para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito crear proyecto por área para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Proyecto exige objetivo, entregable, jefe, fechas y área propietaria"
     ],
@@ -382,9 +382,9 @@
     "release": "MVP",
     "title": "Copiar plantilla del área",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito copiar plantilla del área para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito copiar plantilla del área para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
-      "I+D, IC y GT tienen plantillas versionadas distintas"
+      "I+D, IC, GT y Planeación tienen plantillas versionadas distintas"
     ],
     "acceptance": [
       "Dado un usuario autorizado y datos válidos, cuando ejecuta el flujo: Al crear se copian los controles con versión de origen.",
@@ -436,7 +436,7 @@
     "release": "MVP",
     "title": "Plan de puntos de control",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito plan de puntos de control para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito plan de puntos de control para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cada control exige criterio, responsable, fecha, peso y obligatoriedad"
     ],
@@ -492,7 +492,7 @@
     "release": "MVP",
     "title": "Dependencias entre actividades",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito dependencias entre actividades para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito dependencias entre actividades para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Las dependencias no forman ciclos y respetan accesos"
     ],
@@ -545,7 +545,7 @@
     "release": "R1",
     "title": "Colaboración entre áreas",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito colaboración entre áreas para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito colaboración entre áreas para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Área propietaria única; se concede acceso puntual a colaboradores"
     ],
@@ -598,7 +598,7 @@
     "release": "MVP",
     "title": "Avance verificado por pesos",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito avance verificado por pesos para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito avance verificado por pesos para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Solo pesan controles aprobados y 100 se reserva al cierre"
     ],
@@ -651,7 +651,7 @@
     "release": "R1",
     "title": "Cambios de plan en ejecución",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito cambios de plan en ejecución para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito cambios de plan en ejecución para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cambiar criterios o pesos activos requiere solicitud y motivo"
     ],
@@ -704,7 +704,7 @@
     "release": "MVP",
     "title": "Alta de actividad completa",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito alta de actividad completa para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito alta de actividad completa para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Exigir título, entregable, proyecto, área, responsable e inicio y vencimiento"
     ],
@@ -765,7 +765,7 @@
     "release": "MVP",
     "title": "Validaciones de fechas civiles",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito validaciones de fechas civiles para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito validaciones de fechas civiles para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Fechas YYYY-MM-DD y vencimiento mayor o igual al inicio"
     ],
@@ -819,7 +819,7 @@
     "release": "MVP",
     "title": "Registro sucesivo de avances",
     "actor": "Responsable",
-    "story": "Como responsable, necesito registro sucesivo de avances para mantener compromisos verificables de las tres áreas.",
+    "story": "Como responsable, necesito registro sucesivo de avances para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cada reporte conserva autor, fecha, porcentaje y texto"
     ],
@@ -875,7 +875,7 @@
     "release": "MVP",
     "title": "Tabla de seguimiento y búsqueda",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito tabla de seguimiento y búsqueda para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito tabla de seguimiento y búsqueda para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Tabla paginada con responsable, área, fechas, estado, avance y reprogramaciones"
     ],
@@ -931,7 +931,7 @@
     "release": "R1",
     "title": "Actividad sin actualización",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito actividad sin actualización para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito actividad sin actualización para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Umbral inicial 7 días calendario, configurable"
     ],
@@ -983,7 +983,7 @@
     "release": "MVP",
     "title": "Bloqueos y próxima acción",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito bloqueos y próxima acción para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito bloqueos y próxima acción para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Bloquear exige causa, dueño de desbloqueo y próxima revisión"
     ],
@@ -1037,7 +1037,7 @@
     "release": "R1",
     "title": "Edición concurrente",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito edición concurrente para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito edición concurrente para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Toda edición usa versión del registro"
     ],
@@ -1089,7 +1089,7 @@
     "release": "MVP",
     "title": "Importancia fundamentada",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito importancia fundamentada para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito importancia fundamentada para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Importancia es independiente de urgencia y requiere fundamento"
     ],
@@ -1142,7 +1142,7 @@
     "release": "MVP",
     "title": "Urgencia sugerida por vencimiento",
     "actor": "Sistema",
-    "story": "Como sistema, necesito urgencia sugerida por vencimiento para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito urgencia sugerida por vencimiento para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Vencidas y fechas dentro de 3 días inclusive son urgentes por defecto"
     ],
@@ -1195,7 +1195,7 @@
     "release": "MVP",
     "title": "Cálculo de cuatro cuadrantes",
     "actor": "Sistema",
-    "story": "Como sistema, necesito cálculo de cuatro cuadrantes para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito cálculo de cuatro cuadrantes para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Q1 I+U, Q2 I+no U, Q3 no I+U, Q4 no I+no U"
     ],
@@ -1249,7 +1249,7 @@
     "release": "R1",
     "title": "Override de urgencia",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito override de urgencia para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito override de urgencia para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Se conserva sugerencia y decisión manual con motivo y caducidad"
     ],
@@ -1303,7 +1303,7 @@
     "release": "MVP",
     "title": "Acciones por cuadrante",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito acciones por cuadrante para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito acciones por cuadrante para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Q2 solicita programación y Q3 propone delegación"
     ],
@@ -1356,7 +1356,7 @@
     "release": "MVP",
     "title": "Reconsiderar Q4 sin borrar",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito reconsiderar Q4 sin borrar para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito reconsiderar Q4 sin borrar para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Eliminar es recomendación de cancelación revisable"
     ],
@@ -1408,7 +1408,7 @@
     "release": "R1",
     "title": "Aceptación de delegación",
     "actor": "Responsable receptor",
-    "story": "Como responsable receptor, necesito aceptación de delegación para mantener compromisos verificables de las tres áreas.",
+    "story": "Como responsable receptor, necesito aceptación de delegación para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Se conserva responsable anterior hasta aceptar y no cambia área"
     ],
@@ -1464,7 +1464,7 @@
     "release": "MVP",
     "title": "Seleccionar hasta tres MIT",
     "actor": "Usuario con acceso",
-    "story": "Como usuario con acceso, necesito seleccionar hasta tres MIT para mantener compromisos verificables de las tres áreas.",
+    "story": "Como usuario con acceso, necesito seleccionar hasta tres MIT para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Un máximo de tres actividades distintas por usuario y día local"
     ],
@@ -1519,7 +1519,7 @@
     "release": "MVP",
     "title": "Importancia y excepciones MIT",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito importancia y excepciones MIT para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito importancia y excepciones MIT para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Las MIT son Q1 o Q2 salvo excepción motivada"
     ],
@@ -1571,7 +1571,7 @@
     "release": "MVP",
     "title": "Resultado diario verificable",
     "actor": "Usuario con acceso",
-    "story": "Como usuario con acceso, necesito resultado diario verificable para mantener compromisos verificables de las tres áreas.",
+    "story": "Como usuario con acceso, necesito resultado diario verificable para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cada MIT define un resultado de hoy y criterio de cumplimiento"
     ],
@@ -1624,7 +1624,7 @@
     "release": "MVP",
     "title": "Validar cumplimiento MIT",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito validar cumplimiento MIT para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito validar cumplimiento MIT para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "MIT necesita evidencia y validación del resultado diario"
     ],
@@ -1679,7 +1679,7 @@
     "release": "R1",
     "title": "Sustituir MIT con historial",
     "actor": "Usuario con acceso",
-    "story": "Como usuario con acceso, necesito sustituir MIT con historial para mantener compromisos verificables de las tres áreas.",
+    "story": "Como usuario con acceso, necesito sustituir MIT con historial para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Sustitución requiere motivo y conserva plan inicial"
     ],
@@ -1732,7 +1732,7 @@
     "release": "R1",
     "title": "Plan de mañana sin arrastre",
     "actor": "Usuario con acceso",
-    "story": "Como usuario con acceso, necesito plan de mañana sin arrastre para mantener compromisos verificables de las tres áreas.",
+    "story": "Como usuario con acceso, necesito plan de mañana sin arrastre para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Planificar mañana no modifica hoy y no traslada pendientes solo"
     ],
@@ -1784,7 +1784,7 @@
     "release": "R1",
     "title": "Métrica MIT transparente",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito métrica MIT transparente para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito métrica MIT transparente para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cumplidas sobre vigentes; mostrar sustituciones y plan inicial aparte"
     ],
@@ -1838,7 +1838,7 @@
     "release": "MVP",
     "title": "Tablero con fuente única",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito tablero con fuente única para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito tablero con fuente única para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Tabla, matriz, lista y Kanban usan actividad.id compartido"
     ],
@@ -1891,7 +1891,7 @@
     "release": "MVP",
     "title": "Transiciones válidas",
     "actor": "Responsable",
-    "story": "Como responsable, necesito transiciones válidas para mantener compromisos verificables de las tres áreas.",
+    "story": "Como responsable, necesito transiciones válidas para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "No existe transición directa a Completada por arrastre"
     ],
@@ -1944,7 +1944,7 @@
     "release": "MVP",
     "title": "Límite WIP por responsable",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito límite WIP por responsable para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito límite WIP por responsable para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Máximo inicial 3 En proceso por responsable"
     ],
@@ -1997,7 +1997,7 @@
     "release": "R1",
     "title": "Excepción WIP autorizada",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito excepción WIP autorizada para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito excepción WIP autorizada para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Exceder WIP exige motivo y autorización específica"
     ],
@@ -2050,7 +2050,7 @@
     "release": "R1",
     "title": "Carga bloqueada y revisión",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito carga bloqueada y revisión para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito carga bloqueada y revisión para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Bloqueadas se cuentan aparte y En revisión cuenta en carga del área"
     ],
@@ -2103,7 +2103,7 @@
     "release": "R1",
     "title": "Operación accesible de tarjetas",
     "actor": "Usuario con acceso",
-    "story": "Como usuario con acceso, necesito operación accesible de tarjetas para mantener compromisos verificables de las tres áreas.",
+    "story": "Como usuario con acceso, necesito operación accesible de tarjetas para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cada arrastre tiene menú de cambio y uso por teclado"
     ],
@@ -2156,7 +2156,7 @@
     "release": "MVP",
     "title": "Fecha original inmutable",
     "actor": "Sistema",
-    "story": "Como sistema, necesito fecha original inmutable para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito fecha original inmutable para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Se fija al alta y solo lectura en todas las APIs de edición"
     ],
@@ -2209,7 +2209,7 @@
     "release": "MVP",
     "title": "Solicitar reprogramación completa",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito solicitar reprogramación completa para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito solicitar reprogramación completa para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Exigir propuesta, motivo, justificación, observación, impacto y acción correctiva"
     ],
@@ -2266,7 +2266,7 @@
     "release": "MVP",
     "title": "Una solicitud pendiente",
     "actor": "Sistema",
-    "story": "Como sistema, necesito una solicitud pendiente para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito una solicitud pendiente para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Máximo una solicitud de fecha pendiente por actividad"
     ],
@@ -2320,7 +2320,7 @@
     "release": "MVP",
     "title": "Aprobar fecha de forma atómica",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito aprobar fecha de forma atómica para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito aprobar fecha de forma atómica para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Aprobar cambia fecha, versión, contador y outbox juntos"
     ],
@@ -2375,7 +2375,7 @@
     "release": "MVP",
     "title": "Rechazar y conservar vigencia",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito rechazar y conservar vigencia para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito rechazar y conservar vigencia para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Rechazo exige observación y no modifica fechas ni contador"
     ],
@@ -2429,7 +2429,7 @@
     "release": "MVP",
     "title": "Historial completo de cambios",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito historial completo de cambios para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito historial completo de cambios para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "No se eliminan eventos de reprogramación"
     ],
@@ -2482,7 +2482,7 @@
     "release": "MVP",
     "title": "Evidencia por archivo o enlace",
     "actor": "Responsable",
-    "story": "Como responsable, necesito evidencia por archivo o enlace para mantener compromisos verificables de las tres áreas.",
+    "story": "Como responsable, necesito evidencia por archivo o enlace para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Archivos privados y enlaces con formato http/https; revisión humana de pertinencia"
     ],
@@ -2539,7 +2539,7 @@
     "release": "MVP",
     "title": "Revisar punto de control",
     "actor": "Revisor autorizado",
-    "story": "Como revisor autorizado, necesito revisar punto de control para mantener compromisos verificables de las tres áreas.",
+    "story": "Como revisor autorizado, necesito revisar punto de control para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Aprobar exige evidencia y criterio de aceptación cumplido"
     ],
@@ -2595,7 +2595,7 @@
     "release": "MVP",
     "title": "Versiones de evidencia",
     "actor": "Responsable",
-    "story": "Como responsable, necesito versiones de evidencia para mantener compromisos verificables de las tres áreas.",
+    "story": "Como responsable, necesito versiones de evidencia para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Reemplazar conserva la versión anterior y motivo"
     ],
@@ -2650,7 +2650,7 @@
     "release": "MVP",
     "title": "Solicitar cierre con puerta de control",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito solicitar cierre con puerta de control para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito solicitar cierre con puerta de control para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Controles obligatorios aprobados, evidencia final y resultado son obligatorios"
     ],
@@ -2704,7 +2704,7 @@
     "release": "MVP",
     "title": "Aprobar o devolver cierre",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito aprobar o devolver cierre para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito aprobar o devolver cierre para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Solo aprobación registra completada, 100 y fecha real"
     ],
@@ -2759,7 +2759,7 @@
     "release": "R1",
     "title": "Cancelar con aprobación",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito cancelar con aprobación para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito cancelar con aprobación para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cancelar exige solicitud motivada y revisión de obligaciones"
     ],
@@ -2813,7 +2813,7 @@
     "release": "R1",
     "title": "Reabrir actividad con historial",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito reabrir actividad con historial para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito reabrir actividad con historial para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Reabrir conserva cierre previo y exige motivo y nueva planificación"
     ],
@@ -2867,7 +2867,7 @@
     "release": "MVP",
     "title": "Conectar remitente personal y oficina",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito conectar remitente personal y oficina para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito conectar remitente personal y oficina para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cada cuenta autorizada es una conexión independiente"
     ],
@@ -2922,7 +2922,7 @@
     "release": "MVP",
     "title": "Envío Microsoft Graph autorizado",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito envío Microsoft Graph autorizado para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito envío Microsoft Graph autorizado para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Usar OAuth y permiso Mail.Send apropiado al tipo de cuenta"
     ],
@@ -2975,7 +2975,7 @@
     "release": "R1",
     "title": "Correo personal de otro proveedor",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito correo personal de otro proveedor para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito correo personal de otro proveedor para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Integración autorizada del proveedor sin asumir que es Microsoft"
     ],
@@ -3028,7 +3028,7 @@
     "release": "MVP",
     "title": "Elegir remitente y destinatarios",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito elegir remitente y destinatarios para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito elegir remitente y destinatarios para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Regla define cuenta autorizada, To y CC antes de enviar"
     ],
@@ -3081,7 +3081,7 @@
     "release": "MVP",
     "title": "Revocar y reconectar cuenta",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito revocar y reconectar cuenta para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito revocar y reconectar cuenta para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Revocar detiene envíos y conserva bitácora sin tokens"
     ],
@@ -3134,7 +3134,7 @@
     "release": "R1",
     "title": "Plantilla de correo contextual",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito plantilla de correo contextual para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito plantilla de correo contextual para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Incluye código, área, fecha vigente, avance, acción y enlace autenticado"
     ],
@@ -3189,7 +3189,7 @@
     "release": "MVP",
     "title": "Conectar proveedor oficial WhatsApp",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito conectar proveedor oficial WhatsApp para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito conectar proveedor oficial WhatsApp para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Enviar desde backend con credenciales fuera del repositorio"
     ],
@@ -3242,7 +3242,7 @@
     "release": "MVP",
     "title": "Consentimiento por destinatario",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito consentimiento por destinatario para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito consentimiento por destinatario para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Guardar fuente, fecha, alcance y revocación de consentimiento"
     ],
@@ -3298,7 +3298,7 @@
     "release": "MVP",
     "title": "Plantillas y número internacional",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito plantillas y número internacional para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito plantillas y número internacional para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Validar número y usar plantilla aprobada cuando corresponda"
     ],
@@ -3352,7 +3352,7 @@
     "release": "MVP",
     "title": "Estado por webhook",
     "actor": "Sistema",
-    "story": "Como sistema, necesito estado por webhook para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito estado por webhook para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Validar autenticidad oficial y deduplicar eventos"
     ],
@@ -3407,7 +3407,7 @@
     "release": "R1",
     "title": "Preferencias multicanal",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito preferencias multicanal para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito preferencias multicanal para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Permitir correo, WhatsApp o ambos por contacto y evento"
     ],
@@ -3461,7 +3461,7 @@
     "release": "MVP",
     "title": "Reglas de próximos vencimientos",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito reglas de próximos vencimientos para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito reglas de próximos vencimientos para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Ventanas iniciales 7,3,1,0 días y atraso diario hábil configurables"
     ],
@@ -3515,7 +3515,7 @@
     "release": "MVP",
     "title": "Outbox y anulación por versión",
     "actor": "Sistema",
-    "story": "Como sistema, necesito outbox y anulación por versión para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito outbox y anulación por versión para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Fecha aprobada y eventos se guardan en la misma transacción"
     ],
@@ -3569,7 +3569,7 @@
     "release": "MVP",
     "title": "Worker con comprobación final",
     "actor": "Sistema",
-    "story": "Como sistema, necesito worker con comprobación final para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito worker con comprobación final para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Antes de enviar releer estado, fecha, versión y preferencias"
     ],
@@ -3622,7 +3622,7 @@
     "release": "MVP",
     "title": "Evitar duplicados y reintentar",
     "actor": "Sistema",
-    "story": "Como sistema, necesito evitar duplicados y reintentar para mantener compromisos verificables de las tres áreas.",
+    "story": "Como sistema, necesito evitar duplicados y reintentar para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Clave única por actividad, fecha-versión, evento, receptor, canal y ventana"
     ],
@@ -3676,7 +3676,7 @@
     "release": "MVP",
     "title": "Zona y horario de envío",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito zona y horario de envío para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito zona y horario de envío para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Zona IANA explícita y ventana permitida con calendario editable"
     ],
@@ -3730,7 +3730,7 @@
     "release": "R1",
     "title": "Resumen ejecutivo y MIT",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito resumen ejecutivo y MIT para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito resumen ejecutivo y MIT para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Resumen semanal consolidado y recordatorio MIT opcional"
     ],
@@ -3784,7 +3784,7 @@
     "release": "MVP",
     "title": "Registro y prueba de notificaciones",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito registro y prueba de notificaciones para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito registro y prueba de notificaciones para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Prueba nunca llama proveedores y registra Simulada"
     ],
@@ -3841,7 +3841,7 @@
     "release": "MVP",
     "title": "Dashboard consolidado y por área",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito dashboard consolidado y por área para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito dashboard consolidado y por área para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Filtros comunes y corte visible en todos los indicadores"
     ],
@@ -3897,7 +3897,7 @@
     "release": "MVP",
     "title": "Vencidas y próximas sin ambigüedad",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito vencidas y próximas sin ambigüedad para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito vencidas y próximas sin ambigüedad para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Vencida es abierta con fecha menor que hoy; próximas hoy a más 7"
     ],
@@ -3951,7 +3951,7 @@
     "release": "MVP",
     "title": "Cumplimiento original y vigente",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito cumplimiento original y vigente para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito cumplimiento original y vigente para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Dos tasas separadas con mismo criterio de cohorte y denominador visible"
     ],
@@ -4007,7 +4007,7 @@
     "release": "R1",
     "title": "Avance y carga por área",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito avance y carga por área para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito avance y carga por área para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Informar método y no promediar porcentajes sin ponderación"
     ],
@@ -4061,7 +4061,7 @@
     "release": "R1",
     "title": "Exportación Excel y PDF",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito exportación Excel y PDF para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito exportación Excel y PDF para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Aplicar filtros y permisos; incluir corte, reglas y denominadores"
     ],
@@ -4116,7 +4116,7 @@
     "release": "R1",
     "title": "Análisis de reprogramaciones",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito análisis de reprogramaciones para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito análisis de reprogramaciones para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Separar actividades reprogramadas y número de eventos aprobados"
     ],
@@ -4169,7 +4169,7 @@
     "release": "MVP",
     "title": "Auditoría de solo anexado",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito auditoría de solo anexado para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito auditoría de solo anexado para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cambios críticos incluyen actor, UTC, antes, después, razón y correlación"
     ],
@@ -4226,7 +4226,7 @@
     "release": "MVP",
     "title": "Almacenamiento privado y límites",
     "actor": "Administrador técnico",
-    "story": "Como administrador técnico, necesito almacenamiento privado y límites para mantener compromisos verificables de las tres áreas.",
+    "story": "Como administrador técnico, necesito almacenamiento privado y límites para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Validar MIME real, extensión, tamaño y permisos de descarga"
     ],
@@ -4282,7 +4282,7 @@
     "release": "MVP",
     "title": "Protección de entradas y secretos",
     "actor": "Administrador técnico",
-    "story": "Como administrador técnico, necesito protección de entradas y secretos para mantener compromisos verificables de las tres áreas.",
+    "story": "Como administrador técnico, necesito protección de entradas y secretos para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Validar servidor, escapar salidas y no guardar secretos en cliente o Git"
     ],
@@ -4335,7 +4335,7 @@
     "release": "R1",
     "title": "Retención y respaldo restaurable",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito retención y respaldo restaurable para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito retención y respaldo restaurable para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Política de retención y recuperación configurable sin borrado automático de compromisos"
     ],
@@ -4390,7 +4390,7 @@
     "release": "R1",
     "title": "Accesibilidad y adaptación móvil",
     "actor": "Usuario con acceso",
-    "story": "Como usuario con acceso, necesito accesibilidad y adaptación móvil para mantener compromisos verificables de las tres áreas.",
+    "story": "Como usuario con acceso, necesito accesibilidad y adaptación móvil para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Etiquetas, foco, contraste y operación a 360 px"
     ],
@@ -4443,7 +4443,7 @@
     "release": "MVP",
     "title": "Entornos y migraciones reproducibles",
     "actor": "Administrador técnico",
-    "story": "Como administrador técnico, necesito entornos y migraciones reproducibles para mantener compromisos verificables de las tres áreas.",
+    "story": "Como administrador técnico, necesito entornos y migraciones reproducibles para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Separar demo, pruebas y producción; .env.example sin valores reales"
     ],
@@ -4496,7 +4496,7 @@
     "release": "MVP",
     "title": "Pruebas de reglas y permisos",
     "actor": "Equipo de calidad",
-    "story": "Como equipo de calidad, necesito pruebas de reglas y permisos para mantener compromisos verificables de las tres áreas.",
+    "story": "Como equipo de calidad, necesito pruebas de reglas y permisos para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Cubrir permisos, fechas, MIT, cierre y concurrencia con casos positivos y negativos"
     ],
@@ -4553,7 +4553,7 @@
     "release": "R1",
     "title": "Rendimiento con muestra representativa",
     "actor": "Administrador técnico",
-    "story": "Como administrador técnico, necesito rendimiento con muestra representativa para mantener compromisos verificables de las tres áreas.",
+    "story": "Como administrador técnico, necesito rendimiento con muestra representativa para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Objetivo p95 menor que 2 segundos en listados paginados con 10000 actividades"
     ],
@@ -4607,7 +4607,7 @@
     "release": "MVP",
     "title": "Guías replicables por jefe",
     "actor": "Jefe de área",
-    "story": "Como jefe de área, necesito guías replicables por jefe para mantener compromisos verificables de las tres áreas.",
+    "story": "Como jefe de área, necesito guías replicables por jefe para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Misma aplicación y catálogo; plantillas independientes por área"
     ],
@@ -4660,7 +4660,7 @@
     "release": "MVP",
     "title": "Publicar entregables en GitHub",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito publicar entregables en GitHub para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito publicar entregables en GitHub para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Código, prompt, backlog y guías versionados sin secretos"
     ],
@@ -4714,7 +4714,7 @@
     "release": "R1",
     "title": "Despliegue productivo y piloto",
     "actor": "Supervisor",
-    "story": "Como supervisor, necesito despliegue productivo y piloto para mantener compromisos verificables de las tres áreas.",
+    "story": "Como supervisor, necesito despliegue productivo y piloto para mantener compromisos verificables de las cuatro áreas.",
     "rules": [
       "Web estática es demostración; backend y worker tienen despliegue separado"
     ],
@@ -4762,5 +4762,761 @@
     "status": "Pendiente de implementación productiva",
     "estimate": "Por refinar con el equipo; no comprometida",
     "definition_of_done": "Criterios y pruebas aprobados, permisos verificados, auditoría aplicable, revisión de código y documentación actualizada."
+  },
+  {
+    "id": "TAB-01",
+    "epic": "TAB",
+    "epic_name": "Cuadros, áreas y coordinación",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Seis cuadros y cuatro áreas",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito seis cuadros y cuatro áreas para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Cada actividad tiene un cuadro propietario y área nullable cuando no corresponde"
+    ],
+    "acceptance": [
+      "Se muestran ID, IC, GT, SP, GEN y JC exactamente una vez.",
+      "GEN y JC no crean dos áreas adicionales.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "actividad.board",
+      "actividad.area_id"
+    ],
+    "dependencies": [
+      "GOB-01"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de actividad.board.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "TAB-01-T1",
+        "scenario": "Se muestran ID, IC, GT, SP, GEN y JC exactamente una vez",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "TAB-01-T2",
+        "scenario": "GEN y JC no crean dos áreas adicionales",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "TAB-01-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "TAB-02",
+    "epic": "TAB",
+    "epic_name": "Cuadros, áreas y coordinación",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Jefatura de Planeación",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito jefatura de Planeación para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Planeación tiene su cuadro, jefe y plantilla"
+    ],
+    "acceptance": [
+      "Su jefe consulta Planeación y tareas generales.",
+      "No ve el cuadro privado del Jefe del Centro.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "usuario.area_id",
+      "actividad.board"
+    ],
+    "dependencies": [
+      "TAB-01",
+      "GOB-03"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de usuario.area_id.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "TAB-02-T1",
+        "scenario": "Su jefe consulta Planeación y tareas generales",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "TAB-02-T2",
+        "scenario": "No ve el cuadro privado del Jefe del Centro",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "TAB-02-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "TAB-03",
+    "epic": "TAB",
+    "epic_name": "Cuadros, áreas y coordinación",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Cuadro Jefe del Centro",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito cuadro Jefe del Centro para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Los compromisos de jefatura se mantienen en JC con acceso exclusivo"
+    ],
+    "acceptance": [
+      "El supervisor registra compromisos sin asignarles un área inexistente.",
+      "Un jefe de área no consulta ni exporta JC mediante API.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "actividad.board",
+      "acl",
+      "usuario.rol"
+    ],
+    "dependencies": [
+      "TAB-01",
+      "GOB-03"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de actividad.board.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "TAB-03-T1",
+        "scenario": "El supervisor registra compromisos sin asignarles un área inexistente",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "TAB-03-T2",
+        "scenario": "Un jefe de área no consulta ni exporta JC mediante API",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "TAB-03-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "TAB-04",
+    "epic": "TAB",
+    "epic_name": "Cuadros, áreas y coordinación",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Cuadro de tareas generales",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito cuadro de tareas generales para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "GEN permite compromisos compartidos con responsable principal por instancia"
+    ],
+    "acceptance": [
+      "Una actividad general puede vincular participantes de las cuatro áreas.",
+      "Asignar TODOS no se convierte automáticamente en cuatro actividades duplicadas.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "actividad.responsable_id",
+      "colaboradores",
+      "board"
+    ],
+    "dependencies": [
+      "TAB-01"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de actividad.responsable_id.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "TAB-04-T1",
+        "scenario": "Una actividad general puede vincular participantes de las cuatro áreas",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "TAB-04-T2",
+        "scenario": "Asignar TODOS no se convierte automáticamente en cuatro actividades duplicadas",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "TAB-04-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "TAB-05",
+    "epic": "TAB",
+    "epic_name": "Cuadros, áreas y coordinación",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Relaciones de seguimiento sin duplicados",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito relaciones de seguimiento sin duplicados para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Una tarea de ejecución puede relacionarse con seguimiento de jefatura"
+    ],
+    "acceptance": [
+      "Los cuadros muestran vínculos entre códigos y el consolidado cuenta IDs únicos.",
+      "Una mención repetida del mismo compromiso no duplica carga ni notificaciones.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "actividad.id",
+      "related_tasks",
+      "source_refs"
+    ],
+    "dependencies": [
+      "TAB-03",
+      "TAB-04"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de actividad.id.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "TAB-05-T1",
+        "scenario": "Los cuadros muestran vínculos entre códigos y el consolidado cuenta IDs únicos",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "TAB-05-T2",
+        "scenario": "Una mención repetida del mismo compromiso no duplica carga ni notificaciones",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "TAB-05-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "IMP-01",
+    "epic": "IMP",
+    "epic_name": "Importación, depuración y procedencia",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Importar campos con procedencia",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito importar campos con procedencia para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Conservar datos aportados y señalar ausencias sin completarlas por inferencia"
+    ],
+    "acceptance": [
+      "Se conservan descripción, responsable, observación y referencia de fila.",
+      "Ausencia de evidencia o responsable no genera un valor inventado ni porcentaje de avance.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "source_ref",
+      "source_description",
+      "source_evidence",
+      "observations"
+    ],
+    "dependencies": [
+      "TAB-01"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de source_ref.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "IMP-01-T1",
+        "scenario": "Se conservan descripción, responsable, observación y referencia de fila",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "IMP-01-T2",
+        "scenario": "Ausencia de evidencia o responsable no genera un valor inventado ni porcentaje de avance",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "IMP-01-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "IMP-02",
+    "epic": "IMP",
+    "epic_name": "Importación, depuración y procedencia",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Excluir chulos y amarillo de la fuente",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito excluir chulos y amarillo de la fuente para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Una marca identificable de cumplida excluye el registro del cuadro activo"
+    ],
+    "acceptance": [
+      "Al recibir el original con marca se excluye y registra motivo y referencia.",
+      "Una gestión parcial no se trata como cumplimiento total.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "excluded",
+      "exclusion.reason",
+      "source_ref"
+    ],
+    "dependencies": [
+      "IMP-01"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de excluded.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "IMP-02-T1",
+        "scenario": "Al recibir el original con marca se excluye y registra motivo y referencia",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "IMP-02-T2",
+        "scenario": "Una gestión parcial no se trata como cumplimiento total",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "IMP-02-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "IMP-03",
+    "epic": "IMP",
+    "epic_name": "Importación, depuración y procedencia",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Tratar pérdida de formato sin asumir estado",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito tratar pérdida de formato sin asumir estado para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Un TXT sin marcas se importa Por confirmar y requiere decisión del usuario"
+    ],
+    "acceptance": [
+      "El registro aparece para revisión y no genera recordatorios ni atraso operativo.",
+      "No se afirma haber detectado amarillo cuando el archivo no contiene color.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "source_verified",
+      "status",
+      "source_review"
+    ],
+    "dependencies": [
+      "IMP-01",
+      "IMP-02"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de source_verified.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "IMP-03-T1",
+        "scenario": "El registro aparece para revisión y no genera recordatorios ni atraso operativo",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "IMP-03-T2",
+        "scenario": "No se afirma haber detectado amarillo cuando el archivo no contiene color",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "IMP-03-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "IMP-04",
+    "epic": "IMP",
+    "epic_name": "Importación, depuración y procedencia",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Fechas incompletas e imposibles",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito fechas incompletas e imposibles para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Conservar fecha literal y dejar vencimiento sin confirmar cuando no es válido"
+    ],
+    "acceptance": [
+      "Una fecha imposible o ambigua queda señalada y sin notificación de vencimiento.",
+      "No se cambia año ni se asigna una fecha al final de mes por suposición.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "source_dates_raw",
+      "original",
+      "due",
+      "date_needs_review"
+    ],
+    "dependencies": [
+      "IMP-01",
+      "ACT-02"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de source_dates_raw.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "IMP-04-T1",
+        "scenario": "Una fecha imposible o ambigua queda señalada y sin notificación de vencimiento",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "IMP-04-T2",
+        "scenario": "No se cambia año ni se asigna una fecha al final de mes por suposición",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "IMP-04-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "IMP-05",
+    "epic": "IMP",
+    "epic_name": "Importación, depuración y procedencia",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Fechas históricas sin aprobación acreditada",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito fechas históricas sin aprobación acreditada para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Diferenciar fechas de fuente de reprogramaciones aprobadas en el sistema"
+    ],
+    "acceptance": [
+      "Importar dos fechas conserva ambas y no incrementa cambios aprobados.",
+      "No se inventan justificación ni aprobador del cambio histórico.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "source_dates",
+      "date_origin",
+      "reprogrammed"
+    ],
+    "dependencies": [
+      "IMP-04",
+      "FEC-01"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de source_dates.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "IMP-05-T1",
+        "scenario": "Importar dos fechas conserva ambas y no incrementa cambios aprobados",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "IMP-05-T2",
+        "scenario": "No se inventan justificación ni aprobador del cambio histórico",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "IMP-05-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "IMP-06",
+    "epic": "IMP",
+    "epic_name": "Importación, depuración y procedencia",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Confirmar o excluir registros importados",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito confirmar o excluir registros importados para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Solo los registros sin verificar usan el flujo de depuración"
+    ],
+    "acceptance": [
+      "Confirmar pendiente activa seguimiento y excluir conserva registro de decisión.",
+      "Excluir una actividad previa no se presenta como cierre nuevo aprobado.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "status",
+      "source_verified",
+      "exclusions",
+      "history"
+    ],
+    "dependencies": [
+      "IMP-03",
+      "EVI-05"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de status.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "IMP-06-T1",
+        "scenario": "Confirmar pendiente activa seguimiento y excluir conserva registro de decisión",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "IMP-06-T2",
+        "scenario": "Excluir una actividad previa no se presenta como cierre nuevo aprobado",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "IMP-06-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "IMP-07",
+    "epic": "IMP",
+    "epic_name": "Importación, depuración y procedencia",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Persistencia local y copia JSON",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito persistencia local y copia JSON para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Exportar e importar copia validada con confirmación de reemplazo"
+    ],
+    "acceptance": [
+      "La copia conserva seis cuadros, referencias, controles y exclusiones.",
+      "IDs duplicados, formatos desconocidos o copias mayores al límite no reemplazan el estado.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "schema",
+      "tasks",
+      "mits",
+      "notifications",
+      "exclusions"
+    ],
+    "dependencies": [
+      "IMP-01",
+      "TAB-01"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de schema.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "IMP-07-T1",
+        "scenario": "La copia conserva seis cuadros, referencias, controles y exclusiones",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "IMP-07-T2",
+        "scenario": "IDs duplicados, formatos desconocidos o copias mayores al límite no reemplazan el estado",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "IMP-07-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "SEG-06",
+    "epic": "SEG",
+    "epic_name": "Seguridad, auditoría y continuidad",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Mantener datos reales fuera del repositorio público",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito mantener datos reales fuera del repositorio público para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Solo código, documentos y ejemplos ficticios se publican"
+    ],
+    "acceptance": [
+      "La compilación local produce HTML fuera de la carpeta pública.",
+      "El constructor rechaza incrustar datos locales en el index público o su subcarpeta.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "build.local_data",
+      "build.output",
+      "publication_allowlist"
+    ],
+    "dependencies": [
+      "SEG-03",
+      "DES-05"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de build.local_data.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "SEG-06-T1",
+        "scenario": "La compilación local produce HTML fuera de la carpeta pública",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "SEG-06-T2",
+        "scenario": "El constructor rechaza incrustar datos locales en el index público o su subcarpeta",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "SEG-06-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
+  },
+  {
+    "id": "TAB-06",
+    "epic": "TAB",
+    "epic_name": "Cuadros, áreas y coordinación",
+    "priority": "P0",
+    "release": "MVP ampliado",
+    "title": "Prioridad desconocida sin falsa clasificación",
+    "actor": "Jefe del Centro / jefe autorizado",
+    "story": "Como usuario autorizado, necesito prioridad desconocida sin falsa clasificación para conservar seguimiento fiable en seis cuadros.",
+    "rules": [
+      "Falta de importancia o fecha produce Por clasificar"
+    ],
+    "acceptance": [
+      "Un pendiente sin fecha e importancia no aparece automáticamente en Q4.",
+      "El tablero no transforma ausencia de datos en decisión de eliminar.",
+      "La decisión persiste al recargar y se respeta el ámbito de consulta y exportación."
+    ],
+    "fields": [
+      "importante",
+      "importance_reason",
+      "due",
+      "quadrant"
+    ],
+    "dependencies": [
+      "EIS-03",
+      "IMP-04"
+    ],
+    "tasks": [
+      "Definir contrato, esquema y validación de importante.",
+      "Implementar interacción y mensajes según la regla de negocio.",
+      "Aplicar permisos y trazabilidad en persistencia productiva.",
+      "Ejecutar casos positivos, negativos y de consistencia; anexar evidencia."
+    ],
+    "tests": [
+      {
+        "id": "TAB-06-T1",
+        "scenario": "Un pendiente sin fecha e importancia no aparece automáticamente en Q4",
+        "expected": "Se conserva y muestra el resultado esperado."
+      },
+      {
+        "id": "TAB-06-T2",
+        "scenario": "El tablero no transforma ausencia de datos en decisión de eliminar",
+        "expected": "Se aplica la restricción sin cambios parciales."
+      },
+      {
+        "id": "TAB-06-T3",
+        "scenario": "Recargar, exportar e intentar acceso desde otra área.",
+        "expected": "Datos consistentes, ámbito respetado y sin duplicados."
+      }
+    ],
+    "validation_owner": "Jefe del Centro y jefe piloto del cuadro",
+    "status": "Prototipo local; backend y controles productivos pendientes",
+    "estimate": "Por refinar con el equipo",
+    "definition_of_done": "Criterios y pruebas aprobados, permisos de servidor verificados, documentación y evidencia de aceptación."
   }
 ]

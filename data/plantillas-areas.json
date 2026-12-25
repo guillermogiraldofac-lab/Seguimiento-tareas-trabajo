@@ -94,5 +94,37 @@
         20
       ]
     ]
+  },
+  {
+    "area": "Sección Planeación",
+    "code": "SP",
+    "project": "Coordinación y seguimiento de planeación",
+    "deliverable": "Compromiso documentado y validado",
+    "checks": [
+      [
+        "Recibir y delimitar requerimiento",
+        "Alcance, plazo y resultado acordados",
+        "Ficha o requerimiento",
+        20
+      ],
+      [
+        "Asignar plan y responsables",
+        "Responsable y puntos de seguimiento definidos",
+        "Plan de trabajo",
+        25
+      ],
+      [
+        "Consolidar seguimiento",
+        "Avances y observaciones documentados",
+        "Reporte de seguimiento",
+        35
+      ],
+      [
+        "Entregar y validar cierre",
+        "Resultado y evidencia revisados",
+        "Soporte de entrega",
+        20
+      ]
+    ]
   }
 ]

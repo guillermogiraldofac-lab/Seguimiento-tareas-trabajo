@@ -4,6 +4,7 @@ import argparse,copy,getpass,hashlib,hmac,http.cookies,json,os,secrets,sqlite3,t
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from engine import Store,Providers,settings,BOARDS
+from portal import can_read,portal_snapshot,mutate,provision_accounts
 
 def password_hash(password,salt):return hashlib.pbkdf2_hmac('sha256',password.encode(),bytes.fromhex(salt),600000).hex()
 def create_user(store,username,password,role,board,person_id):
@@ -11,11 +12,6 @@ def create_user(store,username,password,role,board,person_id):
     if role not in ['supervisor','head','member'] or (role!='supervisor' and board not in ['IC','ID','GT','SP']):raise ValueError('Rol o área inválidos.')
     salt=secrets.token_hex(16)
     with store.connect() as c:c.execute('INSERT OR REPLACE INTO users VALUES(?,?,?,?,?,?,1)',(username.casefold(),salt,password_hash(password,salt),role,board,person_id))
-def can_read(user,t):
-    if user['role']=='supervisor':return True
-    board=t.get('board') or t.get('area')
-    if board=='JC':return False
-    return board=='GEN' or (user['role']=='head' and board==user.get('board')) or user['person_id'] in t.get('assigneeIds',[])+t.get('participantIds',[])
 def scoped(s,user):
     if s is None or user['role']=='supervisor':return s
     result=copy.deepcopy(s);result['tasks']=[t for t in result['tasks'] if can_read(user,t)]
@@ -71,6 +67,12 @@ class OfficeServer(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,store,app_path,shared=False):
         super().__init__(address,Handler);self.store=store;self.app_path=Path(app_path);self.shared=shared;self.failures={};self.stop=threading.Event()
+        self.source_root=Path(__file__).resolve().parent.parent
+        token_file=store.path.parent/'agent-token'
+        if not token_file.exists():
+            fd=os.open(token_file,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+            with os.fdopen(fd,'w') as f:f.write(secrets.token_urlsafe(48))
+        self.agent_token=token_file.read_text().strip()
         self.worker_thread=threading.Thread(target=store.worker,args=(self.stop,),daemon=True);self.worker_thread.start()
 class Handler(BaseHTTPRequestHandler):
     server_version='OfficeTasks/4'
@@ -83,8 +85,9 @@ class Handler(BaseHTTPRequestHandler):
     def host_ok(self):
         host=self.headers.get('Host','').split(':')[0].casefold();public=urllib.parse.urlparse(os.environ.get('OFFICE_PUBLIC_URL','')).hostname
         return host in {'127.0.0.1','localhost','::1',public} and bool(host)
-    def user(self):
-        if not self.server.shared and self.client_address[0] in ['127.0.0.1','::1']:return {'username':'Jefe del Centro','role':'supervisor','board':'JC','person_id':'SUP','mode':'personal'}
+    def user(self,allow_agent=True):
+        bearer=self.headers.get('Authorization','')
+        if allow_agent and self.client_address[0] in ['127.0.0.1','::1'] and bearer and hmac.compare_digest(bearer,'Bearer '+self.server.agent_token):return {'username':'GABY','role':'supervisor','board':'JC','person_id':'SUP','mode':'agent'}
         cookie=http.cookies.SimpleCookie(self.headers.get('Cookie',''));token=cookie.get('office_session')
         if not token:return None
         digest=hashlib.sha256(token.value.encode()).hexdigest()
@@ -106,33 +109,65 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path=urllib.parse.urlparse(self.path).path
         if not self.host_ok():self.reply(403,{'error':'Host no autorizado.'});return
-        if path in ['/','/index.html']:
-            self.reply(200,self.server.app_path.read_bytes(),raw=True);return
+        if path in ['/','/index.html','/equipo/','/equipo','/centro/']:
+            user=self.user(False)
+            target=self.server.app_path if path=='/centro/' and user and user['role']=='supervisor' else self.server.source_root/'src/portal.html'
+            self.reply(200,target.read_bytes(),raw=True);return
+        if path=='/api/portal/state':
+            user=self.user(False)
+            if not user:self.reply(401,{'error':'Inicia sesión con tu correo registrado.','shared':True});return
+            self.reply(200,portal_snapshot(self.server.store,user));return
         user=self.guard()
         if not user:return
         if path=='/api/state':
+            if user['role']!='supervisor':self.reply(403,{'error':'Consulta tus tareas desde el módulo personal.'});return
             s,rev=self.server.store.get();self.reply(200,{'state':scoped(s,user),'revision':rev,'me':user});return
         if path=='/api/notifications':
             s,rev=self.server.store.get();jobs=self.server.store.jobs()
             if user['role']!='supervisor':jobs=[j for j in jobs if j['person_id']==user['person_id']]
             self.reply(200,{'jobs':jobs,'providers':self.server.store.providers.status(settings(s)['sender'] if s else 'office'),'lastSchedulerRun':self.server.store.last_tick,'schedulerRunning':self.server.worker_thread.is_alive(),'shared':self.server.shared});return
+        if path=='/api/accounts':
+            if user['role']!='supervisor':self.reply(403,{'error':'Solo el supervisor administra accesos.'});return
+            with self.server.store.connect() as c:accounts=[{k:r[k] for k in ['username','role','board','person_id','active']} for r in c.execute('SELECT username,role,board,person_id,active FROM users')]
+            self.reply(200,{'accounts':accounts});return
         self.reply(404,{'error':'Ruta no disponible.'})
     def do_POST(self):
         try:
             if not self.host_ok():raise PermissionError('Host no autorizado.')
             path=urllib.parse.urlparse(self.path).path;data=self.payload()
-            if path=='/api/login':
+            if path in ['/api/login','/api/portal/login']:
                 key=self.client_address[0]+':'+str(data.get('username','')).casefold();attempts=[t for t in self.server.failures.get(key,[]) if t>time.time()-900]
                 if len(attempts)>=5:self.reply(429,{'error':'Demasiados intentos. Intenta de nuevo más tarde.'});return
                 with self.server.store.connect() as c:r=c.execute('SELECT * FROM users WHERE username=? AND active=1',(str(data.get('username','')).casefold(),)).fetchone()
                 if not r or not hmac.compare_digest(password_hash(str(data.get('password','')),r['salt']),r['password_hash']):self.server.failures[key]=attempts+[time.time()];self.reply(401,{'error':'Usuario o contraseña incorrectos.'});return
                 token=secrets.token_urlsafe(40);digest=hashlib.sha256(token.encode()).hexdigest()
+                self.server.failures.pop(key,None)
                 with self.server.store.connect() as c:c.execute('INSERT INTO sessions VALUES(?,?,?)',(digest,r['username'],time.time()+8*3600))
                 secure='; Secure' if os.environ.get('OFFICE_PUBLIC_URL','').startswith('https://') else ''
                 self.reply(200,{'ok':True},{'Set-Cookie':'office_session='+token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800'+secure});return
+            if path=='/api/portal/logout':
+                cookie=http.cookies.SimpleCookie(self.headers.get('Cookie',''));token=cookie.get('office_session')
+                if token:
+                    with self.server.store.connect() as c:c.execute('DELETE FROM sessions WHERE token_hash=?',(hashlib.sha256(token.value.encode()).hexdigest(),))
+                self.reply(200,{'ok':True},{'Set-Cookie':'office_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'});return
+            if path in ['/api/portal/update','/api/portal/password']:
+                user=self.user(False)
+                if not user:self.reply(401,{'error':'La sesión expiró. Vuelve a ingresar.'});return
+                if path.endswith('/update'):self.reply(200,mutate(self.server.store,user,data));return
+                old=str(data.get('current',''));new=str(data.get('password',''))
+                if len(new)<12:raise ValueError('La nueva contraseña debe tener al menos 12 caracteres.')
+                with self.server.store.connect() as c:
+                    r=c.execute('SELECT * FROM users WHERE username=?',(user['username'],)).fetchone()
+                    if not hmac.compare_digest(password_hash(old,r['salt']),r['password_hash']):raise ValueError('Contraseña actual incorrecta.')
+                    salt=secrets.token_hex(16);c.execute('UPDATE users SET salt=?,password_hash=? WHERE username=?',(salt,password_hash(new,salt),user['username']));c.execute('DELETE FROM sessions WHERE username=?',(user['username'],))
+                self.reply(200,{'ok':True},{'Set-Cookie':'office_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'});return
             user=self.guard()
             if not user:return
+            if path=='/api/accounts/provision':
+                if user['role']!='supervisor':raise PermissionError('Solo el supervisor habilita cuentas.')
+                self.reply(200,provision_accounts(self.server.store));return
             if path=='/api/state':
+                if user['role']!='supervisor':raise PermissionError('Registra tus avances desde tu módulo personal.')
                 current,rev=self.server.store.get()
                 if data.get('revision')!=rev:self.reply(409,{'error':'Otro usuario guardó cambios. Conserva tu copia y recarga la versión central.','revision':rev});return
                 if current is None and user['role']!='supervisor':raise PermissionError('El supervisor debe inicializar el tablero.')
@@ -145,6 +180,7 @@ class Handler(BaseHTTPRequestHandler):
                     for msg in t.get('comments',[]):
                         if msg['id'] not in old_ids:msg['authorId']=user['person_id'];msg['authorName']=user['username']
                 revision=self.server.store.save(merged,rev,user['username'],migration=current is None)
+                if user['role']=='supervisor':provision_accounts(self.server.store)
                 self.reply(200,{'revision':revision});return
             if path=='/api/preview':
                 if user['role']!='supervisor' and data.get('personId')!=user['person_id']:raise PermissionError('Solo puedes previsualizar tus avisos.')
@@ -217,8 +253,10 @@ def main():
         if 'const INITIAL_DATA = null;' not in Path(args.app).read_text():raise SystemExit('En modo compartido usa el HTML público sin datos reales incrustados.')
         with store.connect() as c:
             if not c.execute("SELECT 1 FROM users WHERE role='supervisor' AND active=1").fetchone():raise SystemExit('Crea primero una cuenta supervisora con --add-user.')
+    if 'const INITIAL_DATA = null;' not in Path(args.app).read_text():args.app=str(Path(__file__).resolve().parent.parent/'index.html')
+    provision_accounts(store)
     server=OfficeServer((args.host,args.port),store,args.app,args.shared)
-    print('Tablero disponible en http://'+args.host+':'+str(args.port)+' · '+('acceso compartido autenticado' if args.shared else 'modo personal local'),flush=True)
+    print('Tablero disponible en http://'+args.host+':'+str(args.port)+' · '+'acceso por cuentas; API de GABY con token privado',flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:server.stop.set();server.server_close()

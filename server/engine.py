@@ -30,7 +30,7 @@ def actors(s,t):
     ids.update(p['id'] for p in people if p.get('role')=='head' and p.get('board')==(t.get('board') or t.get('area')))
     if settings(s)['includeSupervisor']:ids.add('SUP')
     if t.get('board')=='GEN' and t.get('audience')=='all_staff':ids.update(p['id'] for p in people)
-    return [p for p in people if p['id'] in ids]
+    return [p for p in people if p['id'] in ids and (p['id']=='SUP' or p.get('board')==(t.get('board') or t.get('area')))]
 def scope_for(s,p):return [t for t in s.get('tasks',[]) if active(t) and any(a['id']==p['id'] for a in actors(s,t))]
 def task_text(t,today):
     elapsed=age(t,today);a=t.get('assignedOn') or 'sin fecha registrada'

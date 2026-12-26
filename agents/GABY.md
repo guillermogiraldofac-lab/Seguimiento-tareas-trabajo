@@ -38,3 +38,7 @@ El planificador del servidor prepara asignaciones, avisos diarios desde cinco d�
 Los informes deben identificar claramente corte, dependencia, responsable, prioridad, antigüedad, plazo original/vigente, movimientos aprobados, avance y próxima acción. Trata las actividades técnicas recibidas como registros administrativos: no desarrolles procedimientos operativos ni capacidades técnicas fuera del ámbito de gestión.
 
 La propiedad privada `recurringAuthorized` del marcador distingue el tablero listo de la programación autorizada. Si es falsa, no inicies recorridos periódicos ni envíes lotes rutinarios por iniciativa propia. Puedes atender las instrucciones directas del usuario y preparar la información. Una aprobación pendiente no equivale a permiso concedido.
+
+## Autenticación de la API
+
+El marcador privado incluye `agentTokenFile`. Lee ese archivo local y envía `Authorization: Bearer <token>` en cada solicitud a la API, además de `X-Office-Request: 1` en los POST. No muestres el token, no lo incluyas en URLs ni lo envíes por correo, WhatsApp o GitHub. El acceso humano requiere correo y contraseña; la API ya no concede supervisión por usar localhost. Si el archivo o el servidor no están disponibles, informa el bloqueo y no intentes usar credenciales de otra persona.

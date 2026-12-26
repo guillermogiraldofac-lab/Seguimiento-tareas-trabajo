@@ -102,3 +102,9 @@ El servidor prepara asignaciones, preavisos mínimos de cinco días, vencimiento
 Validación ejecutada: **25 pruebas JavaScript**, **15 pruebas del servidor**, **10 comprobaciones de interfaz genérica**, **11 de seguimiento local** y **8 controles de integración** (migración, contactos, informes, creación guiada, persistencia, conflicto de revisión, ámbito de mensajes y archivos privados). Todos aprobados con datos de prueba en instancias separadas. No se enviaron comunicaciones reales durante estas pruebas; no se acredita entrega por proveedor, ni una auditoría de seguridad para despliegue institucional.
 
 Pendiente de despliegue: alojamiento compartido HTTPS, cuentas del personal, almacenamiento de adjuntos y webhooks/respuestas de proveedores. Ver OPERACION-GABY.md para requisitos y límites. No contiene contactos ni tareas reales del usuario.
+
+## Módulos personales y acceso autenticado
+
+Se implementaron ingreso con correo y celular colombiano sin +57 como contraseña inicial, provisión desde contactos, cambio voluntario a contraseña personal, cierre de sesión y módulos por dependencia/integrante. Los jefes consultan su área y Generales; los integrantes solo sus actividades asignadas en su área. JC se mantiene exclusivamente para SUP. La API de actualización personal valida acciones y ámbito sin aceptar reemplazos arbitrarios del estado global.
+
+La API administrativa ahora requiere sesión supervisora o un token privado local para GABY; estar en localhost ya no concede supervisión. La pantalla de acceso no incluye datos reales. El acceso desde otros equipos exige despliegue HTTPS en la red o servidor autorizado. Ver MODULOS-PERSONALES.md. Validación vigente: 34 pruebas Python, 25 JavaScript y 13 verificaciones de interfaz/API del portal, todas aprobadas con datos ficticios.

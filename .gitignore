@@ -12,3 +12,4 @@ __pycache__/
 runtime-private/
 *.sqlite*
 provider-secrets.json
+agent-token

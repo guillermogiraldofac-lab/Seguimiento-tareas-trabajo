@@ -45,6 +45,8 @@ class EngineTests(unittest.TestCase):
     def test_private_chief_task_only_owner(self):
         s=state();private=task('JC-A','JC');s['tasks']=[private];self.seed(s);self.assertEqual([p['id'] for p in actors(s,private)],['SUP']);self.store.schedule(NOW)
         self.assertFalse(any(j['event']=='daily' and j['person_id']!='SUP' for j in self.store.jobs()))
+    def test_cross_area_assignment_cannot_leak_in_notifications(self):
+        s=state();s['tasks'][0]['assigneeIds']=['IC-01'];self.assertNotIn('IC-01',[p['id'] for p in actors(s,s['tasks'][0])])
     def test_general_assignment_one_group_email(self):
         s=self.seed();s['tasks'].append(task('GEN-A','GEN'));self.store.save(s,1)
         assigned=[j for j in self.store.jobs() if j['event']=='assigned' and j['channel']=='email'];self.assertEqual(len(assigned),1);self.assertEqual(assigned[0]['person_id'],'AREA_HEADS')

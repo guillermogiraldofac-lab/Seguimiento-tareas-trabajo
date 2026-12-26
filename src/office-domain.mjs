@@ -27,7 +27,7 @@ export function taskActors(t,people,includeSupervisor=true){
   for(const p of active)if(p.role==='head'&&p.board===(t.board||t.area))ids.add(p.id);
   if(includeSupervisor)ids.add('SUP');
   if((t.board||t.area)==='GEN'&&t.audience==='all_staff')for(const p of active)ids.add(p.id);
-  return active.filter(p=>ids.has(p.id));
+  return active.filter(p=>ids.has(p.id)&&(p.id==='SUP'||p.board===(t.board||t.area)));
 }
 export function officeMetrics(tasks,today=todayLocal()){
   const valid=tasks.filter(t=>!t.excluded&&!['Por confirmar','Cancelada'].includes(t.status));

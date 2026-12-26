@@ -4,6 +4,10 @@ Prompt maestro, backlog detallado, plantillas replicables y prototipo web para *
 
 Integra Eisenhower para priorizar, hasta tres MIT para compromisos diarios, Kanban para flujo y puntos de control para cierre con evidencia. Conserva fecha original y vigente, justificación y observación de cambios y validación del supervisor.
 
+## Módulos personales
+
+Con el servidor activo, entra en `/equipo/`: correo como usuario y celular colombiano sin +57 como contraseña inicial. Cada jefe ve su dependencia; los integrantes solo sus tareas asignadas. La consola del Jefe del Centro está en `/centro/`. Ver [accesos y módulos personales](docs/MODULOS-PERSONALES.md). El HTML autónomo mantiene el modo de demostración y no ofrece autenticación.
+
 ## Empezar a trabajar
 
 Abre el tablero y pulsa **Registrar avance** para alimentar una tarea, o **Nueva actividad** para crearla. La pantalla inicial es Centro de control: gráficas por dependencia y estado, evolución de avances, tiempos reales, atrasos y cumplimiento. Ver [guía del tablero dinámico](docs/CONTROL-DINAMICO.md).

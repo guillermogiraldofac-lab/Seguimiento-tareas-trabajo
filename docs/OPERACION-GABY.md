@@ -48,3 +48,7 @@ La programación se configura en Codex con autorización del horario. El agente 
 ## Límites actuales
 
 No hay alojamiento multiusuario remoto activo, archivos adjuntos privados gestionados, recepción automática de respuestas por Gmail/WhatsApp, webhooks de entrega ni aplicación móvil instalada. La retroalimentación se registra en cada actividad; si llega por otros canales, debe incorporarse al tablero. La evidencia por enlace y las copias de seguridad requieren una ubicación institucional autorizada. Los permisos compartidos se incluyen para despliegue, pero requieren revisión institucional antes de exponer información real.
+
+## Actualización de acceso
+
+El ingreso humano se realiza en `/equipo/` con correo y contraseña, incluso en localhost. La consola supervisora requiere iniciar sesión y abrir `/centro/`. GABY autentica la API con el archivo privado `agent-token` de la carpeta de datos, indicado en el marcador. El modo de demostración del HTML autónomo no protege datos. Las cuentas se habilitan desde los contactos completos; ver MODULOS-PERSONALES.md.
